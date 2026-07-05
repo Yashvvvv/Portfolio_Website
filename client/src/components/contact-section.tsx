@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Mail, Github, Linkedin, Send } from 'lucide-react';
+import { Mail, Github, Linkedin, Send, Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const SOCIAL = [
@@ -81,10 +81,23 @@ export function ContactSection() {
             <h2 className="font-display text-4xl lg:text-5xl font-bold text-[var(--text-heading)] mb-5">
               Let's work together
             </h2>
-            <p className="leading-relaxed max-w-[44ch] mb-8 text-sm" style={{ color: 'var(--text-body)' }}>
+            <p className="leading-relaxed max-w-[44ch] mb-5 text-sm" style={{ color: 'var(--text-body)' }}>
               Available for Android projects, full-stack web development, AI integration work, and
               technical consulting. Tell me what you're building.
             </p>
+
+            <div className="flex items-center gap-2.5 mb-8">
+              <span className="relative flex w-2 h-2">
+                <span
+                  className="absolute inline-flex w-full h-full rounded-full opacity-60 animate-ping"
+                  style={{ backgroundColor: '#34d399' }}
+                />
+                <span className="relative inline-flex w-2 h-2 rounded-full" style={{ backgroundColor: '#34d399' }} />
+              </span>
+              <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                Taking new work · replies within 24 hours
+              </span>
+            </div>
 
             <div className="space-y-3">
               {SOCIAL.map((s) => (
@@ -107,6 +120,37 @@ export function ContactSection() {
                   <span className="font-mono text-xs">{s.display}</span>
                 </a>
               ))}
+            </div>
+
+            <div className="mt-8 pt-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              <p className="text-xs font-mono mb-3" style={{ color: 'var(--text-muted)' }}>
+                Prefer a resume?
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { label: 'Full-Stack resume', href: '/Yash-Sharma-Resume.pdf' },
+                  { label: 'Android resume', href: '/Yash-Sharma-Android-Resume.pdf' },
+                ].map((r) => (
+                  <a
+                    key={r.href}
+                    href={r.href}
+                    download
+                    className="inline-flex items-center gap-2 text-xs font-medium px-3.5 py-2 rounded-lg border transition-colors"
+                    style={{ borderColor: 'var(--border)', color: 'var(--text-body)', backgroundColor: 'var(--surface)' }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--accent)';
+                      (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-heading)';
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border)';
+                      (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-body)';
+                    }}
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    {r.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
 

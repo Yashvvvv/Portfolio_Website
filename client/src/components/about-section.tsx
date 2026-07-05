@@ -30,7 +30,6 @@ export function AboutSection() {
                 I'm an engineer who gravitates toward the system underneath the feature. At AppStorys,
                 I didn't just build UI — I designed the entire Kotlin Multiplatform(KMP) architecture that
                 lets a single shared core power Android, Flutter, and React Native simultaneously.
-                Then I built the 4-layer QA pipeline to validate it end-to-end automatically.
               </p>
               <p>
                 My stack spans Android (Kotlin, Jetpack Compose, KMP), full-stack web (Spring Boot,
@@ -91,7 +90,7 @@ export function AboutSection() {
                 {[
                   'Plan — design the architecture before writing a single line.',
                   'Build — write clean, modular code with clear contracts between layers.',
-                  'Test — automate it. Four layers if needed, zero manual if possible.',
+                  'Test — automate the boring checks so regressions surface early.',
                   'Deploy — know the pipeline and the rollback before day one.',
                 ].map((line, i) => (
                   <li key={i} className="text-sm flex gap-2.5" style={{ color: 'var(--text-body)' }}>
@@ -115,9 +114,25 @@ export function AboutSection() {
                 Find me
               </p>
               <div className="space-y-1.5 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                <p>sharmayashh054@gmail.com</p>
-                <p>linkedin.com/in/yash-sharmagg</p>
-                <p>github.com/Yashvvvv</p>
+                {[
+                  { label: 'sharmayashh054@gmail.com', href: 'mailto:sharmayashh054@gmail.com' },
+                  { label: 'linkedin.com/in/yash-sharmagg', href: 'https://linkedin.com/in/yash-sharmagg' },
+                  { label: 'github.com/Yashvvvv', href: 'https://github.com/Yashvvvv' },
+                ].map((l) => (
+                  <p key={l.href}>
+                    <a
+                      href={l.href}
+                      target={l.href.startsWith('mailto') ? undefined : '_blank'}
+                      rel="noopener noreferrer"
+                      className="transition-colors"
+                      style={{ color: 'var(--text-muted)' }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-heading)')}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = 'var(--text-muted)')}
+                    >
+                      {l.label}
+                    </a>
+                  </p>
+                ))}
                 <p>Noida, Uttar Pradesh</p>
               </div>
             </motion.div>

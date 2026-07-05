@@ -12,6 +12,7 @@ interface Project {
   stack: string[];
   github: string | null;
   live: string | null;
+  liveLabel?: string;
 }
 
 const WEB_PROJECTS: Project[] = [
@@ -27,7 +28,7 @@ const WEB_PROJECTS: Project[] = [
       'QR code generation with Google ZXing and real-time scanner — reduced manual check-ins by 95% with sub-100ms responses.',
     ],
     stack: ['Spring Boot', 'JPA', 'OAuth2/OIDC', 'Keycloak', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'AWS EC2'],
-    github: 'https://github.com/Yashvvvv',
+    github: 'https://github.com/Yashvvvv/VenueSync',
     live: 'https://venuesync.pages.dev/',
   },
   {
@@ -42,7 +43,7 @@ const WEB_PROJECTS: Project[] = [
       'Pharmacy locator using Google Maps API with 50km geo-search and AI-based availability prediction at 85% accuracy.',
     ],
     stack: ['Spring Boot', 'Google Gemini API', 'WebFlux', 'PostgreSQL', 'JWT', 'Spring Security', 'Google Maps API'],
-    github: 'https://github.com/Yashvvvv',
+    github: 'https://github.com/Yashvvvv/PharmaLens-AI-Pharmaceutical-Intelligence-Platform',
     live: null,
   },
   {
@@ -57,7 +58,7 @@ const WEB_PROJECTS: Project[] = [
       'React + TypeScript frontend with full CRUD across patient, doctor, and appointment management.',
     ],
     stack: ['Spring Boot', 'PostgreSQL', 'JWT', 'Spring Security', 'JUnit', 'Maven', 'React', 'TypeScript'],
-    github: 'https://github.com/Yashvvvv',
+    github: 'https://github.com/Yashvvvv/Hospital_Management',
     live: null,
   },
 ];
@@ -75,8 +76,9 @@ const ANDROID_PROJECTS: Project[] = [
       'Custom Levenshtein-distance algorithm for precise query matching when LLM confidence is low.',
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Google Gemini API', 'Room', 'MVVM', 'Coroutines', 'Material Design 3'],
-    github: 'https://github.com/Yashvvvv',
-    live: null,
+    github: 'https://github.com/Yashvvvv/GCET_CONNECT',
+    live: 'https://appetize.io/app/b_p3kmdkjsrqrk43rjeb44fyibzi',
+    liveLabel: 'Demo',
   },
   {
     title: 'JetAReader (ReadSphere)',
@@ -90,7 +92,7 @@ const ANDROID_PROJECTS: Project[] = [
       'Reading progress tracking, categorized shelves, personal notes, star ratings, and statistics dashboard in Material Design 3.',
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Firebase Auth', 'Cloud Firestore', 'Retrofit', 'Coroutines', 'MVVM', 'Google Books API'],
-    github: 'https://github.com/Yashvvvv',
+    github: 'https://github.com/Yashvvvv/ReadSphere',
     live: null,
   },
   {
@@ -105,7 +107,7 @@ const ANDROID_PROJECTS: Project[] = [
       'Google Maps API integration for pharmacy location lookup from recognized medicine data.',
     ],
     stack: ['Kotlin', 'Jetpack Compose', 'Spring Boot', 'PostgreSQL', 'JWT', 'Claude API', 'ML Kit', 'Google Maps API', 'MVVM'],
-    github: 'https://github.com/Yashvvvv',
+    github: 'https://github.com/Yashvvvv/MedAssist-FullStack',
     live: null,
   },
 ];
@@ -167,7 +169,7 @@ function ProjectCard({ p }: { p: Project }) {
               style={{ backgroundColor: 'var(--accent)' }}
               onClick={() => window.open(p.live!, '_blank')}
             >
-              Live
+              {p.liveLabel ?? 'Live'}
               <ExternalLink className="w-3 h-3" />
             </Button>
           )}

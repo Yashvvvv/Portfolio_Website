@@ -122,9 +122,9 @@ export function HeroSection() {
               className="text-lg leading-relaxed mb-8 max-w-[48ch]"
               style={{ color: 'var(--text-body)' }}
             >
-              I build the architecture first, then the feature. KMP lets me ship one shared core
-              across Android, Flutter, and React Native — that's the kind of leverage I look for.
-              Full-stack with Spring Boot and React, automated where it counts. My focus is on creating reliable infrastructure that optimizes operational efficiency.
+              I build the architecture first, then the feature. At AppStorys I re-architected an
+              Android SDK around one Kotlin Multiplatform core that now ships to Android, Flutter,
+              and React Native. Full-stack with Spring Boot and React, automated where it counts.
             </motion.p>
 
             <motion.div
@@ -182,6 +182,22 @@ export function HeroSection() {
                 <Mail className="w-4 h-4" />
                 Get in touch
               </Button>
+            </motion.div>
+
+            <motion.div variants={item} className="flex items-center gap-2.5 mt-8">
+              <span className="relative flex w-2 h-2">
+                <span
+                  className="absolute inline-flex w-full h-full rounded-full opacity-60 animate-ping"
+                  style={{ backgroundColor: '#34d399' }}
+                />
+                <span
+                  className="relative inline-flex w-2 h-2 rounded-full"
+                  style={{ backgroundColor: '#34d399' }}
+                />
+              </span>
+              <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                Open to freelance projects and full-time roles
+              </span>
             </motion.div>
           </motion.div>
 

@@ -85,6 +85,19 @@ export function Navigation() {
                 </motion.button>
               );
             })}
+
+            <motion.button
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 24, delay: NAV_ITEMS.length * 0.06 }}
+              onClick={() => scrollTo('#contact')}
+              className="text-sm font-semibold px-4 py-1.5 rounded-lg text-white transition-colors"
+              style={{ backgroundColor: 'var(--accent)' }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--accent-hover)')}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--accent)')}
+            >
+              Hire me
+            </motion.button>
           </div>
 
           {/* Mobile toggle */}
@@ -123,6 +136,13 @@ export function Navigation() {
                   {item.label}
                 </button>
               ))}
+              <button
+                onClick={() => scrollTo('#contact', () => setOpen(false))}
+                className="mt-2 text-sm font-semibold px-4 py-2.5 rounded-lg text-white text-center"
+                style={{ backgroundColor: 'var(--accent)' }}
+              >
+                Hire me
+              </button>
             </div>
           </motion.div>
         )}

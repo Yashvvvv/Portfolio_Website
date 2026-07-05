@@ -63,7 +63,7 @@ export function Footer() {
 
           {/* Nav */}
           <div>
-            <p className="text-base font-mono uppercase tracking-wide mb-4" style={{ color: 'var(--accent)' }}>
+            <p className="text-xs font-mono mb-4" style={{ color: 'var(--accent)' }}>
               Sections
             </p>
             <ul className="space-y-2">
@@ -89,7 +89,7 @@ export function Footer() {
 
           {/* Stack */}
           <div>
-            <p className="text-base font-mono uppercase tracking-wide mb-4" style={{ color: 'var(--accent)' }}>
+            <p className="text-xs font-mono mb-4" style={{ color: 'var(--accent)' }}>
               Current focus
             </p>
             <div className="flex flex-wrap gap-1.5 max-w-[200px]">

@@ -22,11 +22,11 @@ const ENTRIES: TimelineEntry[] = [
     location: 'Noida, UP',
     bullets: [
       'Designed and built the entire KMP shared core architecture for the AppStorys SDK — a single Kotlin codebase deployed across Android (Kotlin), Flutter, and React Native, decoupling all business logic from platform-specific UI layers.',
-      'Engineered a 4-layer automated QA pipeline (DB → CDN diff → SDK parse validation → Paparazzi visual snapshots → Maestro E2E flows) that validates every campaign end-to-end with zero manual testing; built on a Node.js SSE orchestrator with a live dashboard.',
       'Built and optimized Jetpack Compose UI components with robust state management and lifecycle safety for the in-app engagement SDK (stories, surveys, overlays, CTA flows).',
       'Developed native UI layers in Kotlin, Flutter, and React Native on top of the shared KMP core, ensuring modular and consistent SDK integration across host applications.',
+      'Added automated QA checks around SDK campaigns (Paparazzi visual snapshots, Maestro E2E flows) to reduce manual verification.',
     ],
-    stack: ['Kotlin', 'KMP', 'Jetpack Compose', 'Flutter', 'React Native', 'Node.js', 'Paparazzi', 'Maestro', 'adb', 'SSE'],
+    stack: ['Kotlin', 'KMP', 'Jetpack Compose', 'Flutter', 'React Native', 'Node.js', 'Paparazzi', 'Maestro'],
   },
   {
     type: 'community',
