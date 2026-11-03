@@ -14,8 +14,10 @@ export function AboutSection() {
             My own projects are where I practise the backend half, so I can talk to the server team in their
             language and build a whole product when I need to.
           </p>
-          <p className="text-sm">
-            Currently focused on Kotlin Multiplatform, Spring Boot, and automated deployment workflows.
+          <p>
+            Away from the keyboard I'm at the table tennis table most lunch breaks, and in the evenings
+            usually halfway through an anime or a psychological thriller. Attack on Titan is still the one
+            I measure the rest against. My family is in Mathura, so remote or NCR roles suit me best.
           </p>
         </div>
       </div>
