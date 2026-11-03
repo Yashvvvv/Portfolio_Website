@@ -2,7 +2,7 @@
 const PROOF_ITEMS = [
   { value: '3', label: 'platforms served by one Kotlin core: Android, Flutter, React Native' },
   { value: '~15', label: 'campaign formats shipped in a production SDK' },
-  { value: '8', label: 'layers of QA I built, from dashboard to pixels to analytics' },
+  { value: '~30', label: 'alpha releases of the shared Kotlin core, published via JitPack' },
   { value: '50/50', label: 'seats sold to 200 concurrent buyers, 5 of 5 runs (VenueSync)' },
 ];
 

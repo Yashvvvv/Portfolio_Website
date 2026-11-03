@@ -13,8 +13,8 @@ export function HeroSection() {
         </h1>
         <p className="text-muted-clr text-[17px] leading-relaxed mb-7 max-w-[52ch]">
           Nearly a year shipping Jetpack Compose features in a production engagement SDK that runs inside
-          other companies' apps. I moved its logic into one Kotlin Multiplatform core for Android, Flutter
-          and React Native, and built the pipeline that checks every campaign end to end.
+          other companies' apps, and moved its logic into one Kotlin Multiplatform core that Android, Flutter
+          and React Native share.
         </p>
         <div className="flex flex-wrap gap-3 mb-6">
           <a

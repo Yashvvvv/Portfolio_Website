@@ -1,15 +1,3 @@
-
-const QA_LAYERS = [
-  { num: 'L0', text: 'Schema contract: published fields no model knows' },
-  { num: 'L1', text: 'Dashboard config vs published JSON' },
-  { num: 'L2', text: 'Published JSON vs what the SDK parsed' },
-  { num: 'L3', text: 'Visual snapshots: Paparazzi, Flutter goldens, a headless renderer I built for RN' },
-  { num: 'L4', text: 'Maestro flows on a real phone' },
-  { num: 'L5', text: 'Tracking events accepted by the server' },
-  { num: 'L6', text: 'Analytics round-trip, attributed to the run' },
-  { num: 'L7', text: 'App survived the whole run' },
-];
-
 function Chips({ items }: { items: string[] }) {
   return (
     <div className="mt-auto pt-2 flex flex-wrap gap-1.5">
@@ -37,9 +25,8 @@ export function WorkSection() {
         </p>
       </div>
 
-      {/* Desktop: left column stacks KMP + Compose; the QA card spans the right two columns. */}
-      <div className="grid md:grid-cols-3 gap-5">
-        <article className="card lift p-6 flex flex-col md:col-start-1 md:row-start-1">
+      <div className="grid md:grid-cols-2 gap-5">
+        <article className="card lift p-6 flex flex-col">
           <p className="eyebrow mb-3">Architecture</p>
           <h3 className="text-lg font-bold mb-2 text-ink">One Kotlin core, three SDKs</h3>
           <p className="text-sm text-muted-clr leading-relaxed mb-4">
@@ -56,35 +43,7 @@ export function WorkSection() {
           <Chips items={['KMP', 'Ktor', 'expect/actual', 'StateFlow']} />
         </article>
 
-        <article
-          className="card lift p-6 flex flex-col md:col-start-2 md:col-span-2 md:row-start-1 md:row-span-2"
-        >
-          <p className="eyebrow mb-3">Built solo</p>
-          <h3 className="text-lg font-bold mb-2 text-ink">8-layer campaign QA pipeline</h3>
-          <p className="text-sm text-muted-clr leading-relaxed mb-4">
-            A campaign passes through many hands between the dashboard and a user's tap, and any step can
-            silently drop a field or draw it wrong. I built one check for each step, on all three platforms.
-          </p>
-          <div className="mb-5 border-t border-line">
-            {QA_LAYERS.map((layer) => (
-              <div key={layer.num} className="layer-row border-b border-dashed border-line">
-                <span className="font-mono text-accent">{layer.num}</span>
-                <span className="text-ink">{layer.text}</span>
-              </div>
-            ))}
-          </div>
-          <blockquote className="text-sm text-ink border-l-2 pl-3 mb-4 italic" style={{ borderColor: 'var(--accent)' }}>
-            "A check that couldn't look is a SKIP, never a PASS."
-          </blockquote>
-          <p className="text-sm text-muted-clr leading-relaxed mb-5">
-            It caught host-crashing bugs before release, including back-press recursion and a Compose BOM
-            incompatibility that broke apps on launch. It runs unattended every night and ends in a one-page
-            report.
-          </p>
-          <Chips items={['Node.js', 'Paparazzi', 'Maestro', 'adb']} />
-        </article>
-
-        <article className="card lift p-6 flex flex-col md:col-start-1 md:row-start-2">
+        <article className="card lift p-6 flex flex-col">
           <p className="eyebrow mb-3">Android UI</p>
           <h3 className="text-lg font-bold mb-2 text-ink">Campaigns that draw over any app</h3>
           <p className="text-sm text-muted-clr leading-relaxed mb-4">
@@ -92,29 +51,37 @@ export function WorkSection() {
             unidirectional state, lifecycle-safe side effects, recomposition-aware rendering.
           </p>
           <ul className="text-sm text-muted-clr space-y-1.5 mb-5">
+            <li>· Shipped across ~15 campaign formats: stories, surveys, CSAT, modals, PIP video</li>
             <li>· Built the scratch-card and spin-the-wheel formats</li>
-            <li>· PIP video, stories, surveys, CSAT, modals</li>
           </ul>
           <Chips items={['Compose', 'Material 3', 'Coroutines']} />
         </article>
+      </div>
 
-        <div
-          className="card p-5 md:col-span-3 flex flex-col sm:flex-row sm:items-center gap-3 justify-between"
-        >
-          <p className="text-sm">
-            <span className="font-semibold text-ink">Published publicly:</span>{' '}
-            <span className="text-muted-clr">
-              the Flutter SDK on pub.dev and the React Native SDK on npm run on the shared core.
-            </span>
-          </p>
-          <a
-            href="https://pub.dev/packages/appstorys_flutter"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="chip hover:text-accent self-start sm:self-auto"
-          >
-            appstorys_flutter ↗
-          </a>
+      {/* Smaller items: side tooling and public packages, one line each. */}
+      <div className="mt-5 divide-y border-y border-line text-sm">
+        <div className="py-3.5 grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-1 items-baseline">
+          <span className="font-medium text-ink">Campaign QA tool <span className="text-muted-clr font-normal">· side project</span></span>
+          <span className="text-muted-clr leading-relaxed">
+            A Node.js tool that checks each campaign from the dashboard to the rendered screen on all three
+            SDKs, using Paparazzi screenshots and Maestro device flows. It caught two host-crashing bugs before
+            release.
+          </span>
+        </div>
+        <div className="py-3.5 grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-1 items-baseline">
+          <span className="font-medium text-ink">Published packages</span>
+          <span className="text-muted-clr leading-relaxed">
+            The Flutter SDK on{' '}
+            <a
+              href="https://pub.dev/packages/appstorys_flutter"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              pub.dev
+            </a>{' '}
+            and the React Native SDK on npm run on the shared core.
+          </span>
         </div>
       </div>
     </section>
