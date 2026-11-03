@@ -29,7 +29,7 @@ export function WorkSection() {
           <h2 className="text-3xl font-bold tracking-tight text-ink">
             AppStorys <span className="text-muted-clr font-medium text-xl">(AppVersal Pvt. Ltd.)</span>
           </h2>
-          <p className="text-sm text-muted-clr font-mono">Android Developer · Dec 2025 – present · Noida</p>
+          <p className="text-sm text-muted-clr font-mono">Android Developer · Dec 2025 – present</p>
         </div>
         <p className="text-muted-clr mt-3 max-w-2xl leading-relaxed">
           An in-app engagement SDK: marketers design a story, survey or scratch card on a dashboard, and the

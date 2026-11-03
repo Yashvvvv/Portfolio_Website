@@ -7,7 +7,7 @@ export function HeroSection() {
       className="pt-14 md:pt-16 pb-12 border-b border-line flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-8 md:gap-10"
     >
       <div className="max-w-2xl">
-        <p className="font-mono text-sm text-accent mb-4">Android Developer · AppStorys, Noida</p>
+        <p className="font-mono text-sm text-accent mb-4">Android Developer · AppStorys</p>
         <h1 className="text-[34px] leading-[1.1] md:text-[52px] md:leading-[1.08] font-extrabold tracking-tight mb-6 text-ink">
           I re-architect systems that have started to drift, then prove the fix with a test.
         </h1>

@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="max-w-5xl mx-auto px-6 py-6 text-xs text-muted-clr flex justify-between gap-4">
         <span>© {year} Yash Sharma</span>
-        <span className="font-mono">Noida, India</span>
+        <span className="font-mono">India</span>
       </div>
     </footer>
   );

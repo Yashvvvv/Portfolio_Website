@@ -7,7 +7,7 @@ export function AboutSection() {
         <h2 className="text-2xl font-bold tracking-tight mb-5 text-ink">A bit about me</h2>
         <div className="space-y-4 text-muted-clr leading-relaxed">
           <p>
-            I'm an Android developer in Noida. I like the part of engineering that happens before the feature:
+            I'm an Android developer. I like the part of engineering that happens before the feature:
             deciding where the logic should live, what has to stay native, and how I'll know it works.
           </p>
           <p>
@@ -17,7 +17,7 @@ export function AboutSection() {
           <p>
             Away from the keyboard I'm at the table tennis table most lunch breaks, and in the evenings
             usually halfway through an anime or a psychological thriller. Attack on Titan is still the one
-            I measure the rest against. My family is in Mathura, so remote or NCR roles suit me best.
+            I measure the rest against.
           </p>
         </div>
       </div>
