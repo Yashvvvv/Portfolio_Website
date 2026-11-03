@@ -58,29 +58,14 @@ export function WorkSection() {
         </article>
       </div>
 
-      {/* Smaller items: side tooling and public packages, one line each. */}
-      <div className="mt-5 divide-y border-y border-line text-sm">
+      {/* Smaller item: side tooling, one line. */}
+      <div className="mt-5 border-y border-line text-sm">
         <div className="py-3.5 grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-1 items-baseline">
           <span className="font-medium text-ink">Campaign QA tool <span className="text-muted-clr font-normal">· side project</span></span>
           <span className="text-muted-clr leading-relaxed">
             A Node.js tool that checks each campaign from the dashboard to the rendered screen on all three
             SDKs, using Paparazzi screenshots and Maestro device flows. It caught two host-crashing bugs before
             release.
-          </span>
-        </div>
-        <div className="py-3.5 grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-1 items-baseline">
-          <span className="font-medium text-ink">Published packages</span>
-          <span className="text-muted-clr leading-relaxed">
-            The Flutter SDK on{' '}
-            <a
-              href="https://pub.dev/packages/appstorys_flutter"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:underline"
-            >
-              pub.dev
-            </a>{' '}
-            and the React Native SDK on npm run on the shared core.
           </span>
         </div>
       </div>
