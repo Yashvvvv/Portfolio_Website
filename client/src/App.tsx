@@ -21,7 +21,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+        <ThemeProvider defaultTheme="light" storageKey="portfolio-theme-v2">
           <MotionConfig reducedMotion="user">
             <Router />
           </MotionConfig>

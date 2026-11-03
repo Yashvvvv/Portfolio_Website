@@ -3,101 +3,141 @@
 @tailwind utilities;
 
 :root {
-  /* Color system — deep indigo-violet, not neon */
-  --bg:             hsl(255, 28%, 7%);
-  --surface:        hsl(255, 24%, 12%);
-  --surface-raised: hsl(255, 20%, 17%);
-  --border-subtle:  hsl(255, 20%, 20%);
-  --border:         hsl(255, 22%, 26%);
-  --border-accent:  hsl(258, 55%, 48%);
-  --text-muted:     hsl(255, 12%, 56%);
-  --text-body:      hsl(255, 8%, 80%);
-  --text-heading:   hsl(0, 0%, 97%);
-  --accent:         hsl(258, 68%, 60%);
-  --accent-hover:   hsl(258, 60%, 68%);
-  --accent-dim:     hsl(258, 55%, 50%);
+  /* Theme A — Engineering Journal: warm off-white, restrained accent */
+  --paper:         #fbfaf8;
+  --card:          #ffffff;
+  --ink:           #1a1a18;
+  --muted-text:    #6b6862;
+  --muted-bg:      #f2efe9;
+  --line:          #e6e2db;
+  --accent:        #b4521e;
+  --accent-hover:  #9a461a;
 
-  /* Shadcn/Radix tokens */
-  --background:             var(--bg);
-  --foreground:             var(--text-heading);
-  --muted:                  var(--surface);
-  --muted-foreground:       var(--text-muted);
-  --popover:                var(--surface-raised);
-  --popover-foreground:     var(--text-heading);
-  --card:                   var(--surface-raised);
-  --card-foreground:        var(--text-heading);
-  --card-alt:               var(--surface);
-  --card-alt-foreground:    var(--text-body);
-  --border-token:           var(--border);
-  --input:                  var(--surface-raised);
+  /* Shadcn/Radix tokens mapped to the new theme */
+  --background:             var(--paper);
+  --foreground:             var(--ink);
+  --muted:                  var(--muted-bg);
+  --muted-foreground:       var(--muted-text);
+  --popover:                var(--card);
+  --popover-foreground:     var(--ink);
+  --card-foreground:        var(--ink);
+  --border-token:           var(--line);
+  --input:                  var(--card);
   --primary:                var(--accent);
-  --primary-foreground:     hsl(0, 0%, 97%);
-  --secondary:              var(--surface);
-  --secondary-foreground:   var(--text-body);
+  --primary-foreground:     #ffffff;
+  --secondary:              #f2efe9;
+  --secondary-foreground:   var(--ink);
   --accent-token:           var(--accent);
-  --accent-foreground:      hsl(0, 0%, 97%);
-  --destructive:            hsl(0, 72%, 52%);
-  --destructive-foreground: hsl(0, 0%, 97%);
+  --accent-foreground:      #ffffff;
+  --destructive:            #b4521e;
+  --destructive-foreground: #ffffff;
   --ring:                   var(--accent);
   --radius:                 0.625rem;
-
-  /* Purple scale for existing utility classes */
-  --purple-950: hsl(255, 35%, 5%);
-  --purple-900: hsl(255, 32%, 8%);
-  --purple-800: hsl(255, 28%, 13%);
-  --purple-700: hsl(255, 24%, 20%);
-  --purple-600: hsl(255, 28%, 30%);
-  --purple-500: hsl(258, 68%, 60%);
-  --purple-400: hsl(258, 60%, 68%);
-  --purple-300: hsl(258, 50%, 76%);
-  --lavender:   hsl(262, 52%, 68%);
-  --pink-purple: hsl(272, 45%, 62%);
+  --border:                 var(--line);
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {
     @apply antialiased;
-    font-family: 'Onest', system-ui, sans-serif;
-    background-color: var(--bg);
-    color: var(--text-body);
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-    color: var(--text-heading);
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
     text-wrap: balance;
   }
 
   .font-mono, code, pre {
-    font-family: 'Fira Code', monospace;
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer utilities {
-  .text-body { color: var(--text-body); }
-  .text-muted-clr { color: var(--text-muted); }
-  .text-heading { color: var(--text-heading); }
-  .bg-surface { background-color: var(--surface); }
-  .bg-surface-raised { background-color: var(--surface-raised); }
-  .border-subtle { border-color: var(--border-subtle); }
-  .border-accent-clr { border-color: var(--border-accent); }
+  .text-ink { color: var(--ink); }
+  .text-muted-clr { color: var(--muted-text); }
+  .text-accent { color: var(--accent); }
+  .bg-paper { background-color: var(--paper); }
+  .bg-card { background-color: var(--card); }
+  .border-line { border-color: var(--line); }
+  .border-accent-clr { border-color: var(--accent); }
+  .hover-accent:hover { color: var(--accent); }
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--surface); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-text); }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Card surface */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Chip utility */
+.chip {
+  @apply inline-flex items-center px-2.5 py-1 text-[11px] rounded;
+  font-family: 'JetBrains Mono', monospace;
+  background-color: #f2efe9;
+  color: #5d5a54;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+/* Eyebrow utility */
+.eyebrow {
+  @apply font-mono text-xs tracking-widest uppercase;
+  color: #8a857c;
+}
+
+/* Lift card hover */
+.lift {
+  @apply transition-all duration-200;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(0,0,0,0.14);
+}
+
+/* Layer row for QA pipeline */
+.layer-row {
+  @apply grid gap-3 py-2 text-sm;
+  grid-template-columns: 44px 1fr;
 }
