@@ -124,20 +124,258 @@
 /* Eyebrow utility */
 .eyebrow {
   @apply font-mono text-xs tracking-widest uppercase;
-  color: #8a857c;
+  color: #736e66;
 }
 
-/* Lift card hover */
-.lift {
-  @apply transition-all duration-200;
+/* ---------------------------------------------------------------------------
+   Motion rules: content is always visible. Motion only answers the visitor
+   (hover, focus, a click). No scroll-triggered entrances, no intro animation.
+   --------------------------------------------------------------------------- */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.lift:hover {
+
+/* Availability dot */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: #10b981;
+  animation: live-pulse 2.4s ease-out infinite;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Buttons */
+.btn-primary,
+.btn-ghost,
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #33322e; }
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-ghost { border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 500; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary:active,
+.btn-ghost:active,
+.btn-accent:active { transform: translateY(1px); }
+.btn-primary:disabled,
+.btn-accent:disabled { opacity: 0.7; cursor: progress; }
+.arrow { transition: transform 0.25s var(--ease); }
+a:hover .arrow,
+button:hover .arrow { transform: translateX(3px); }
+
+/* Links */
+.link-accent { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent); }
+.link-accent:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-quiet {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s var(--ease), color 0.2s;
+}
+.link-quiet:hover { background-size: 100% 1px; color: var(--ink); }
+.label-accent { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+
+/* Sidebar nav: the line grows for the active section */
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: fit-content;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6f6a62;
+  transition: color 0.2s;
+}
+.side-line {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s var(--ease);
+}
+.side-link:hover,
+.side-link.is-active { color: var(--ink); }
+.side-link:hover .side-line,
+.side-link.is-active .side-line { width: 56px; }
+.side-link.is-active .side-line { background: var(--accent); }
+
+/* Hero paths */
+.path {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.path-link:hover {
+  border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -12px rgba(0,0,0,0.14);
+  box-shadow: 0 12px 28px -16px rgba(180, 82, 30, 0.35);
+}
+.path-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted-text); }
+.path-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.path-link .path-title { color: var(--accent); }
+
+/* Cards that are links */
+.card-link {
+  display: block;
+  transition: border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.card-link:hover {
+  border-color: #d9b9a5;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.25);
+}
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
 }
 
-/* Layer row for QA pipeline */
-.layer-row {
-  @apply grid gap-3 py-2 text-sm;
-  grid-template-columns: 44px 1fr;
+/* Product shots */
+.frame {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f2ee;
+}
+.frame-bar { display: flex; gap: 5px; align-items: center; height: 22px; padding-left: 10px; }
+.frame-bar i { width: 8px; height: 8px; border-radius: 99px; background: #d6d1c9; }
+.frame-img { display: block; width: 100%; height: auto; transition: transform 0.6s var(--ease); }
+a.frame:hover .frame-img { transform: scale(1.015); }
+.phone {
+  border: 6px solid #1a1a18;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #1a1a18;
+}
+.phone img { display: block; width: 100%; height: auto; }
+
+/* Stress-test demo */
+.race {
+  margin-top: 1rem;
+  border: 1px dashed #d9d3ca;
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  background: var(--card);
+}
+.race-meter {
+  display: flex;
+  height: 10px;
+  margin: 0.7rem 0 0.45rem;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #efece6;
+}
+.race-sold,
+.race-over { display: block; height: 100%; transition: width 0.9s var(--ease); }
+.race-sold { background: var(--accent); }
+.race-over { background: #c0392b; }
+
+/* Decisions: native <details>, so they work without JavaScript */
+.decision { padding: 1.1rem 1.1rem 1.2rem; transition: border-color 0.2s; }
+.decision:hover,
+.decision[open] { border-color: var(--accent); }
+.decision summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 0.6rem; }
+.decision summary::-webkit-details-marker { display: none; }
+.decision-meta { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--accent); }
+.decision .when-open,
+.decision[open] .when-closed { display: none; }
+.decision[open] .when-open { display: inline; }
+
+/* Process steps */
+.step { border-top: 2px solid var(--ink); padding-top: 0.8rem; }
+
+/* Contact */
+.direct {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s;
+}
+.direct:hover { border-color: var(--accent); }
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.seg button { padding: 0.6rem; font-size: 13.5px; font-weight: 500; color: var(--muted-text); background: var(--card); transition: background-color 0.2s, color 0.2s; }
+.seg button.is-on { background: var(--ink); color: #fff; }
+.field-label { font-size: 12.5px; font-weight: 500; color: var(--muted-text); }
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(180, 82, 30, 0.12); }
+.pill {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.35rem 0.8rem;
+  color: var(--ink);
+  background: var(--card);
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.pill:hover { border-color: #d9b9a5; }
+.pill.is-on { border-color: var(--accent); color: var(--accent); background: #fbf1ea; }
+
+/* Case-study lists */
+.prose-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.prose-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #4a4842;
+}
+.prose-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
 }
