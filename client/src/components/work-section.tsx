@@ -59,7 +59,7 @@ export function WorkSection() {
       </div>
 
       {/* Smaller item: side tooling, one line. */}
-      <div className="mt-5 border-y border-line text-sm">
+      <div className="mt-5 border-t border-line text-sm">
         <div className="py-3.5 grid md:grid-cols-[220px_1fr] gap-x-6 gap-y-1 items-baseline">
           <span className="font-medium text-ink">Campaign QA tool <span className="text-muted-clr font-normal">· side project</span></span>
           <span className="text-muted-clr leading-relaxed">
