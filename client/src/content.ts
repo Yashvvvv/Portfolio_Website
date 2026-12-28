@@ -15,13 +15,6 @@ export const SITE = {
   web3formsKey: 'a23f2cb5-f274-44ea-b89b-7757618d7f3b',
 };
 
-export const PROOF = [
-  { value: '3', label: 'platforms on one Kotlin core: Android, Flutter, React Native' },
-  { value: '~15', label: 'campaign formats shipped in a production SDK' },
-  { value: '50/50', label: 'seats sold to 200 concurrent buyers, every run' },
-  { value: '66', label: 'test classes in VenueSync, run in CI on every PR' },
-];
-
 export const DECISIONS = [
   {
     title: 'Event photos live in Postgres, not S3. For now.',
@@ -244,7 +237,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     github: 'https://github.com/Yashvvvv/MedAssist-FullStack',
     summary:
       'Pharmacy software for Indian chemists, plus an app for their customers, on one backend. Many shops share one database, and one shop must never see another\'s stock, sales or customers.',
-    shots: [],
+    shots: [
+      { src: '/work/medassist-dashboard.webp', alt: 'MedAssist staff app: pharmacy dashboard', w: 330, h: 733, mobile: true },
+      { src: '/work/medassist-bill.webp', alt: 'MedAssist staff app: new bill', w: 330, h: 733, mobile: true },
+      { src: '/work/medassist-explore.webp', alt: 'MedAssist customer app: explore', w: 330, h: 733, mobile: true },
+      { src: '/work/medassist-pharmacy.webp', alt: "MedAssist customer app: a pharmacy's page", w: 330, h: 733, mobile: true },
+    ],
     facts: [
       { label: 'Stress test', value: '200 concurrent sales of 50 units: exactly 50 sold, 150 refused, in CI' },
       { label: 'Backend', value: '126 Java files across 20 modules' },

@@ -1,52 +1,79 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const SEATS = 50;
+const OVERSOLD = 8;
+const MS_PER_SALE = 20;
+const ALL = Array.from({ length: SEATS + OVERSOLD }, (_, i) => i);
+
+/** Order of sale per seat: the real seats sell in random order, the oversold ones always come last. */
+function shuffledRank() {
+  const rank = [...ALL];
+  for (let i = SEATS - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rank[i], rank[j]] = [rank[j], rank[i]];
+  }
+  return rank;
+}
+
+type Phase = 'idle' | 'running' | 'lock' | 'none';
+const MESSAGE: Record<Phase, string> = {
+  idle: 'Replays the measured result of ConcurrentPurchaseStressTest. Run it with the seat lock, then without.',
+  running: '200 buyers racing for 50 seats…',
+  lock: 'With the lock: exactly 50 sold, 150 refused. 5 of 5 runs.',
+  none: 'Without the lock: up to 58 sold for 50 seats. Oversold in 4 of 5 runs.',
+};
 
 /**
  * Replays the measured result of VenueSync's ConcurrentPurchaseStressTest.
  * Not a live benchmark: the numbers are the recorded outcomes (5/5 exact with the lock;
  * without it, oversold in 4 of 5 runs, up to 58 tickets for 50 seats).
  */
-export function RaceDemo() {
-  const [noLock, setNoLock] = useState(false);
-  const [phase, setPhase] = useState<'idle' | 'running' | 'done'>('idle');
-  const [result, setResult] = useState<{ lock: boolean } | null>(null);
+export function RaceDemo({ className = '' }: { className?: string }) {
+  const [rank, setRank] = useState(ALL);
+  const [sold, setSold] = useState(0);
+  const [phase, setPhase] = useState<Phase>('idle');
+  const timer = useRef<number>();
 
-  const run = () => {
+  useEffect(() => () => window.clearInterval(timer.current), []);
+
+  const run = (mode: 'lock' | 'none') => {
+    const total = mode === 'lock' ? SEATS : SEATS + OVERSOLD;
+    window.clearInterval(timer.current);
+    setRank(shuffledRank());
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSold(total);
+      setPhase(mode);
+      return;
+    }
+    setSold(0);
     setPhase('running');
-    setResult(null);
-    window.setTimeout(() => {
-      setResult({ lock: !noLock });
-      setPhase('done');
-    }, 420);
+    // Elapsed time, not ticks: browsers slow timers down in background tabs.
+    const start = Date.now();
+    timer.current = window.setInterval(() => {
+      const count = Math.min(total, Math.ceil((Date.now() - start) / MS_PER_SALE));
+      setSold(count);
+      if (count === total) {
+        window.clearInterval(timer.current);
+        setPhase(mode);
+      }
+    }, MS_PER_SALE);
   };
 
-  const sold = result ? (result.lock ? 50 : 58) : 0;
-  const soldPct = result ? (result.lock ? 100 : (50 / 58) * 100) : 0;
-  const overPct = result && !result.lock ? (8 / 58) * 100 : 0;
-
   return (
-    <div className="race">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-[13.5px] font-semibold text-ink">Run the stress test</p>
-        <div className="flex items-center gap-3">
-          <label className="text-[13px] text-muted-clr flex items-center gap-1.5 cursor-pointer select-none">
-            <input type="checkbox" checked={noLock} onChange={(e) => setNoLock(e.target.checked)} className="accent-[var(--accent)]" />
-            remove the seat lock
-          </label>
-          <button type="button" onClick={run} className="btn-primary !py-1.5 !px-3 text-[13px]" disabled={phase === 'running'}>
-            200 buyers → 50 seats
-          </button>
+    <div className={`race ${className}`}>
+      <div>
+        <h3>200 buyers, 50 seats</h3>
+        <p className="race-out" aria-live="polite">{MESSAGE[phase]}</p>
+        <div className="race-act">
+          <button type="button" className="btn btn-main" onClick={() => run('lock')}>Run with the lock</button>
+          <button type="button" className="btn btn-line" onClick={() => run('none')}>Remove the lock</button>
         </div>
       </div>
-      <div className="race-meter" role="img" aria-label={result ? `${sold} tickets sold for 50 seats` : 'Not run yet'}>
-        <span className="race-sold" style={{ width: `${soldPct}%` }} />
-        <span className="race-over" style={{ width: `${overPct}%` }} />
+      <div className="seats" aria-hidden>
+        {ALL.map((i) => (
+          <i key={i} className={`${i >= SEATS ? 'x' : ''}${rank[i] < sold ? ' on' : ''}`} />
+        ))}
       </div>
-      <p className="font-mono text-[12.5px] text-[#4a4842] min-h-[18px]" aria-live="polite">
-        {phase === 'running' && '200 buyers racing for 50 seats…'}
-        {phase === 'idle' && 'Replays the measured result of ConcurrentPurchaseStressTest.'}
-        {phase === 'done' && result?.lock && 'With the lock: exactly 50 sold, 150 refused. 5 of 5 runs.'}
-        {phase === 'done' && result && !result.lock && 'Without the lock: up to 58 sold for 50 seats. Oversold in 4 of 5 runs.'}
-      </p>
     </div>
   );
 }

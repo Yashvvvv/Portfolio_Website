@@ -22,15 +22,15 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren<{}>, 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-paper flex items-center justify-center p-6">
-          <div className="card max-w-md w-full p-6 text-center">
-            <h1 className="text-xl font-bold text-ink mb-2">Something went wrong</h1>
-            <p className="text-sm text-muted-clr mb-5">
+        <div className="min-h-screen grid place-items-center p-6">
+          <div className="max-w-md text-center">
+            <h1 className="text-3xl mb-3">Something went wrong</h1>
+            <p className="mb-6">
               {this.state.error?.message || 'An unexpected error occurred.'}
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="w-full px-5 py-2.5 rounded bg-neutral-900 text-white text-sm font-medium"
+              className="btn btn-main"
             >
               Reload page
             </button>

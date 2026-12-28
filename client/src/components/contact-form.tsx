@@ -9,8 +9,8 @@ const TIMELINES = ['ASAP', '1–2 months', 'Flexible'];
 function Pills({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
     <fieldset>
-      <legend className="field-label">{label}</legend>
-      <div className="flex flex-wrap gap-1.5 mt-1.5">
+      <legend>{label}</legend>
+      <div className="pills">
         {options.map((o) => (
           <button key={o} type="button" onClick={() => onChange(o)} className={`pill ${value === o ? 'is-on' : ''}`} aria-pressed={value === o}>
             {o}
@@ -62,17 +62,17 @@ export function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div className="card p-7 flex flex-col items-start gap-3" role="status">
-        <span className="w-10 h-10 rounded-full bg-[#e7f4ec] text-[#0f7a4f] grid place-items-center"><Check className="w-5 h-5" /></span>
-        <p className="text-lg font-bold text-ink">Got it. I'll reply within a day.</p>
-        <p className="text-sm text-muted-clr">If it's urgent, email me directly at {SITE.email}.</p>
-        <button className="text-sm text-accent hover:underline" onClick={() => setState('idle')}>Send another message</button>
+      <div className="form justify-items-start" role="status">
+        <Check size={34} aria-hidden />
+        <h3 className="text-2xl">Got it. I'll reply within a day.</h3>
+        <p>If it's urgent, email me directly at {SITE.email}.</p>
+        <button type="button" className="lnk" onClick={() => setState('idle')}>Send another message</button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="card p-5 sm:p-6 flex flex-col gap-4" noValidate={false}>
+    <form onSubmit={onSubmit} className="form">
       <div className="seg" role="tablist" aria-label="What is this about?">
         <button type="button" role="tab" aria-selected={mode === 'project'} className={mode === 'project' ? 'is-on' : ''} onClick={() => setMode('project')}>
           I have a project
@@ -82,24 +82,24 @@ export function ContactForm() {
         </button>
       </div>
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
-      <div className="grid sm:grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5">
-          <span className="field-label">Your name</span>
+      <div className="form-two">
+        <label>
+          <span>Your name</span>
           <input name="name" required autoComplete="name" className="field" />
         </label>
-        <label className="flex flex-col gap-1.5">
-          <span className="field-label">Email</span>
+        <label>
+          <span>Email</span>
           <input name="email" type="email" required autoComplete="email" className="field" />
         </label>
       </div>
       {mode === 'hire' && (
-        <label className="flex flex-col gap-1.5">
-          <span className="field-label">Company (optional)</span>
+        <label>
+          <span>Company (optional)</span>
           <input name="company" autoComplete="organization" className="field" />
         </label>
       )}
-      <label className="flex flex-col gap-1.5">
-        <span className="field-label">{mode === 'project' ? 'What are you building?' : 'The role'}</span>
+      <label>
+        <span>{mode === 'project' ? 'What are you building?' : 'The role'}</span>
         <textarea
           name="message"
           required
@@ -114,13 +114,13 @@ export function ContactForm() {
           <Pills label="Timeline" options={TIMELINES} value={timeline} onChange={setTimeline} />
         </>
       )}
-      <button type="submit" className="btn-accent justify-center !py-3" disabled={state === 'sending'}>
-        {state === 'sending' ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+      <button type="submit" className="btn btn-main" disabled={state === 'sending'}>
+        {state === 'sending' ? <Loader2 size={17} className="animate-spin" aria-hidden /> : null}
         {state === 'sending' ? 'Sending…' : 'Send it. I reply within 24 h'}
-        {state !== 'sending' && <ArrowRight className="w-4 h-4 arrow" />}
+        {state !== 'sending' && <ArrowRight size={17} className="arrow" aria-hidden />}
       </button>
       {state === 'error' && (
-        <p className="text-sm text-[#b42318]" role="alert">
+        <p className="form-error" role="alert">
           That didn't go through. Email me at <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.
         </p>
       )}
