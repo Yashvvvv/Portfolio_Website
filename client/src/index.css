@@ -67,27 +67,26 @@
   --t-small: 15px;
 
   --gut: clamp(20px, 4vw, 48px);
+  --sheet: clamp(24px, 3vw, 44px); /* how far each section curves over the one before it */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1613;
+  --bg: #0b100e;
   --ink: #e9f1ec;
   --soft: #a5b6ad;
   --line: #2a3831;
-  --tint: #17241e;
-  --tint-card: #22332b;
-  --id: #0b3226;
-  --vs: #1c110a;
-  --ph: #12308a;
+  --tint: #41634f;
+  --tint-card: #4c6f5b;
+  --id: #0b3a2c;
   --act: #c9f0d6;
   --act-ink: #0b2f25;
   --card: #13201a;
   --field: #1c2c25;
   --field-line: #6a8478;
   --placeholder: #9db0a6;
-  --wire: #6fae90;
+  --wire: #c9f0d6;
   --focus: #7fd3a8;
   --error: #ff9b8f;
 }
@@ -125,6 +124,24 @@
 .f-tint { background: var(--tint); }
 .f-vs { background: var(--vs); color: var(--vs-ink); --focus: #ec8b50; }
 .f-ph { background: var(--ph); color: var(--ph-ink); --focus: #ffffff; }
+
+[data-theme='dark'] .f-tint { --soft: #dbe7e0; --line: #6b8b78; --focus: #c9f0d6; }
+[data-theme='dark'] .core-top { --soft: #f1f8f3; }
+
+/* Section breaks: every section curves over the one before it, so each join reads as a new part.
+   Case studies have centred text blocks between their fields, so there the curve is drawn by the field itself. */
+main > section { position: relative; }
+main > section:not(.f-id, .f-tint, .f-vs, .f-ph) { background: var(--bg); }
+main > section + section { margin-top: calc(-1 * var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; }
+main > .band:not(:last-child, .ph-band) { padding-bottom: calc(clamp(52px, 8.5vw, 120px) + var(--sheet)); }
+main > .page-head { padding-bottom: calc(clamp(48px, 6vw, 88px) + var(--sheet)); }
+article > .cs-head, article > .f-tint { position: relative; padding-bottom: calc(clamp(52px, 6.5vw, 92px) + var(--sheet)); }
+article > .cs-head::after, article > .f-tint::after { content: ''; position: absolute; inset: auto 0 0; height: var(--sheet); border-radius: var(--sheet) var(--sheet) 0 0; background: var(--bg); }
+article > .cs-head:has(+ .f-tint)::after { background: var(--tint); }
+article > .cs-body + .f-tint, main > article + section { border-radius: var(--sheet) var(--sheet) 0 0; }
+/* VenueSync's black sits on a near-black page in dark mode, so it gets a thin edge there. */
+[data-theme='dark'] article > .f-vs::after { border-top: 1px solid rgba(255, 255, 255, 0.24); }
+[data-theme='dark'] .tile.f-vs, [data-theme='dark'] .race-panel { outline: 1px solid rgba(255, 255, 255, 0.17); }
 
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 40; padding: 10px 16px; border-radius: 10px; background: #fff; color: #0c3b2e; font-weight: 600; }
 .skip:focus { left: 12px; }
