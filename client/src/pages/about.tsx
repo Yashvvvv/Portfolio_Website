@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { SiteShell, Resumes } from '@/components/site-shell';
+import { SiteShell } from '@/components/site-shell';
 import { MoreLink } from '@/components/bits';
 import { EXPERIENCE, RECOGNITION, SKILLS } from '@/content';
 
@@ -15,7 +15,6 @@ export default function About() {
               I'll know it works. My own projects are where I practise the backend half, so I can build a whole product when I
               need to.
             </p>
-            <div className="links"><Resumes /></div>
           </div>
           <img className="face" src="/headshot.png" alt="Drawing of Yash Sharma" width={460} height={460} />
         </div>

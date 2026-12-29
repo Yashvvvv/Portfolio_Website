@@ -1,4 +1,4 @@
-import { SiteShell, Resumes } from '@/components/site-shell';
+import { SiteShell } from '@/components/site-shell';
 import { SdkMap } from '@/components/sdk-map';
 import { RaceDemo } from '@/components/race-demo';
 import { ContactForm } from '@/components/contact-form';
@@ -12,17 +12,18 @@ function Intro() {
   return (
     <section id="intro" className="hero f-id">
       <div className="wrap">
-        <h1>I build Android apps and the backends behind them.</h1>
         <div className="hero-row">
-          <div>
+          <h1>I build products. <span>From interface to infrastructure.</span></h1>
+          <div className="hero-text">
             <p>
-              I'm Yash Sharma. At AppStorys I work on Kotlin and Flutter SDKs that run inside other companies' apps. On my own
-              time I build whole products with Jetpack Compose, Spring Boot and React.
+              I'm Yash Sharma, an Android and full-stack engineer specializing in mobile applications, SDK development, and
+              backend systems.
             </p>
-            <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
-          </div>
-          <div className="hero-act">
-            <Resumes />
+            <p>
+              At AppStorys, I develop Kotlin and Flutter SDKs that power in-app experiences. Beyond my professional work, I
+              independently design and build end-to-end products using Jetpack Compose, Spring Boot, and React.
+            </p>
+            <p><b>Available for full-time opportunities and freelance collaborations · Remote / Delhi NCR</b></p>
           </div>
         </div>
         <div className="shelf">
@@ -30,7 +31,7 @@ function Intro() {
             <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1440} height={900} />
           </figure>
           <Phone src="/work/medassist-dashboard.webp" alt="MedAssist staff app: pharmacy dashboard" eager />
-          <Phone src="/work/venuesync-mobile.webp" alt="VenueSync website on a phone" w={780} h={1688} eager />
+          <Phone src="/work/venuesync-mobile.webp" alt="VenueSync website on a phone" w={824} h={1830} eager />
           <Phone src="/work/medassist-explore.webp" alt="MedAssist customer app: explore" eager />
         </div>
       </div>
@@ -89,7 +90,7 @@ function VenueSync() {
 
 function PharmaLens() {
   return (
-    <section id="pharmalens" className="band ph-band f-ph">
+    <section id="pharmalens" className="band f-ph">
       <div className="wrap ph-g">
         <div>
           <h2>PharmaLens <span className="tagline">Billing and stock software for pharmacies</span></h2>
