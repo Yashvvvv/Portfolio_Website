@@ -16,10 +16,10 @@ export const SITE = {
 };
 
 export const PROCESS = [
-  { title: 'You describe it', body: 'Use the form, email or LinkedIn. I reply within 24 hours.' },
-  { title: 'Scope in writing', body: "What I'll build, what I won't, the timeline and a fixed quote." },
-  { title: 'Weekly demos', body: 'You see working software every week, not a status update.' },
-  { title: 'You own it', body: 'Code in your GitHub and accounts in your name from day one.' },
+  { title: 'You describe it', body: 'I reply within 24 hours.' },
+  { title: 'Scope in writing', body: 'What I will build, by when, and a fixed quote.' },
+  { title: 'Weekly demos', body: 'Working software every week.' },
+  { title: 'You own it', body: 'Code and accounts in your name from day one.' },
 ];
 
 export const SKILLS = [

@@ -4,7 +4,6 @@ import { SITE } from '@/content';
 const NAV = [
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
 ];
 
 /** The theme is set before first paint by the inline script in index.html. This flips it and saves the choice. */
@@ -32,7 +31,16 @@ export function Resumes() {
   );
 }
 
-/** Three links fit on every screen, so phones get the same bar and no hidden menu. */
+function ThemeSwitch({ where }: { where: 'in-bar' | 'in-foot' }) {
+  return (
+    <button type="button" className={`icon-btn ${where}`} onClick={toggleTheme} aria-label="Switch between light and dark">
+      <Moon size={19} className="i-moon" aria-hidden />
+      <Sun size={19} className="i-sun" aria-hidden />
+    </button>
+  );
+}
+
+/** Everything here fits on a phone, so there is no hidden menu. The theme switch moves to the footer there. */
 function TopBar({ current }: { current?: string }) {
   return (
     <header className="bar f-id">
@@ -46,10 +54,8 @@ function TopBar({ current }: { current?: string }) {
             <a key={n.href} href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-        <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark">
-          <Moon size={19} className="i-moon" aria-hidden />
-          <Sun size={19} className="i-sun" aria-hidden />
-        </button>
+        <ThemeSwitch where="in-bar" />
+        <a className="btn btn-main" href="/#contact">Start a project</a>
       </div>
     </header>
   );
@@ -68,6 +74,7 @@ export function SiteShell({ children, current }: { children: React.ReactNode; cu
             <a href={SITE.github} className="lnk" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={SITE.linkedin} className="lnk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={`mailto:${SITE.email}`} className="lnk">Email</a>
+            <ThemeSwitch where="in-foot" />
           </div>
         </div>
       </footer>

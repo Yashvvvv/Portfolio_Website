@@ -187,6 +187,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(3px); }
 .bar-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pop); }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; transition: background-color 0.18s; }
 .icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.in-foot { display: none; }
 .i-sun, [data-theme='dark'] .i-moon { display: none; }
 [data-theme='dark'] .i-sun { display: block; }
 
@@ -202,7 +203,7 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(3px); }
 
 /* Hero */
 .hero { padding-top: clamp(30px, 4vw, 60px); overflow: hidden; }
-.hero h1 { max-width: 21ch; }
+.hero h1 { max-width: 17ch; }
 .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 72px; align-items: end; margin-top: clamp(24px, 2.8vw, 38px); }
 .hero-row p { max-width: 58ch; color: var(--id-soft); }
 .hero-row p + p { margin-top: 12px; color: var(--id-ink); font-weight: 600; }
@@ -379,10 +380,13 @@ a.shot:hover img { transform: scale(1.02); }
   :root { --t-body: 16px; }
   .tagline { font-size: var(--t-h3); }
   .hero-act { display: grid; grid-template-columns: 1fr 1fr; }
-  .hero-act .btn-main { grid-column: 1 / -1; }
   .hero-act .btn-line { padding-inline: 6px; }
   .hero-act .btn-line svg { display: none; }
-  .bar-in { gap: 10px; }
+  .bar-in { gap: 14px; }
+  .bar .btn { padding-inline: 13px; }
+  .in-bar { display: none; }
+  .in-foot { display: grid; margin-right: -12px; }
+  .foot div { gap: 18px; }
   .me span { display: none; }
   .links { gap: 8px 15px; }
   .links > .btn-line { flex: 1; padding-inline: 6px; }

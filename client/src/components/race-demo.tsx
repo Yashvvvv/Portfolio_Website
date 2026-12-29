@@ -17,7 +17,7 @@ function shuffledRank() {
 
 type Phase = 'idle' | 'running' | 'lock' | 'none';
 const MESSAGE: Record<Phase, string> = {
-  idle: 'Replays the measured result of ConcurrentPurchaseStressTest. Run it with the seat lock, then without.',
+  idle: 'A replay of my recorded stress test. Run it with the seat lock, then without.',
   running: '200 buyers racing for 50 seats…',
   lock: 'With the lock: exactly 50 sold, 150 refused. 5 of 5 runs.',
   none: 'Without the lock: up to 58 sold for 50 seats. Oversold in 4 of 5 runs.',

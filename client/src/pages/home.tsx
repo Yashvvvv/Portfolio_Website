@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { SiteShell, Resumes } from '@/components/site-shell';
 import { SharedCore } from '@/components/shared-core';
 import { RaceDemo } from '@/components/race-demo';
@@ -13,17 +12,15 @@ function Intro() {
   return (
     <section id="intro" className="hero f-id">
       <div className="wrap">
-        <h1>I build Android apps and the backends behind them, then prove they hold up.</h1>
+        <h1>I build Android apps and the backends behind them.</h1>
         <div className="hero-row">
           <div>
             <p>
-              I'm Yash Sharma. A year shipping a production SDK that runs inside other companies' apps, in Kotlin, Jetpack
-              Compose and Kotlin Multiplatform. Spring Boot and React on my own products.
+              I'm Yash Sharma, an Android developer at AppStorys. Kotlin, Compose, Spring Boot.
             </p>
-            <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
+            <p>Open to full-time and freelance. Remote or Delhi NCR.</p>
           </div>
           <div className="hero-act">
-            <a className="btn btn-main" href="#contact">Start a project <ArrowRight size={17} className="arrow" aria-hidden /></a>
             <Resumes />
           </div>
         </div>
@@ -48,8 +45,7 @@ function Work() {
           <h2>One Kotlin core, three SDKs</h2>
           <p className="role">Android Developer at AppStorys, Dec 2025 to present</p>
           <p>
-            The Android, Flutter and React Native SDKs each re-implemented the same logic and drifted apart. I moved it into one
-            Kotlin Multiplatform core behind one facade.
+            Android, Flutter and React Native each had their own copy of the same logic. I moved it into one shared Kotlin core.
           </p>
           <div className="links"><CaseLink slug="kmp-sdk" /></div>
         </div>
@@ -67,8 +63,7 @@ function VenueSync() {
           <div>
             <h2>VenueSync <span className="tagline">Event ticketing that doesn't oversell</span></h2>
             <p>
-              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API,
-              and 66 test classes in CI on every PR.
+              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API.
             </p>
             <div className="links">
               <CaseLink slug="venuesync" />
@@ -91,10 +86,9 @@ function PharmaLens() {
     <section id="pharmalens" className="band ph-band f-ph">
       <div className="wrap ph-g">
         <div>
-          <h2>PharmaLens <span className="tagline">Multi-tenant pharmacy software, with the MedAssist Android app</span></h2>
+          <h2>PharmaLens <span className="tagline">Billing and stock software for pharmacies</span></h2>
           <p>
-            Billing and stock for Indian chemists plus an app for their customers, on one Spring Boot backend that keeps every
-            shop's data separate.
+            The MedAssist Android app for shops and their customers, on one backend that keeps every shop's data separate.
           </p>
           <div className="links">
             <CaseLink slug="pharmalens" />
