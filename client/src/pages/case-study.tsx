@@ -58,7 +58,7 @@ function Header({ cs }: { cs: CaseStudy }) {
         <nav className="crumbs" aria-label="Breadcrumb">
           <a href="/"><ArrowLeft size={16} aria-hidden /> Home</a>
           <span aria-hidden>/</span>
-          <a href="/#products">Work</a>
+          <a href="/projects">Projects</a>
           <span aria-hidden>/</span>
           <span aria-current="page">{cs.name}</span>
         </nav>

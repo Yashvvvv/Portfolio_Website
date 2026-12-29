@@ -1,39 +1,11 @@
-import { useEffect, useState } from 'react';
-import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { FileText, Moon, Sun } from 'lucide-react';
 import { SITE } from '@/content';
 
 const NAV = [
-  { id: 'work', label: 'Work' },
-  { id: 'products', label: 'Products' },
-  { id: 'thinking', label: 'Decisions' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
-
-/** Active section = the last one whose top has passed a third of the viewport. Empty above the first. */
-function useActiveSection(enabled: boolean) {
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    if (!enabled) return;
-    const onScroll = () => {
-      const line = window.innerHeight / 3;
-      let current = '';
-      for (const { id } of NAV) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [enabled]);
-  return active;
-}
 
 /** The theme is set before first paint by the inline script in index.html. This flips it and saves the choice. */
 function toggleTheme() {
@@ -60,11 +32,8 @@ export function Resumes() {
   );
 }
 
-function TopBar({ home }: { home: boolean }) {
-  const active = useActiveSection(home);
-  const [open, setOpen] = useState(false);
-  const to = (id: string) => (home ? `#${id}` : `/#${id}`);
-
+/** Three links fit on every screen, so phones get the same bar and no hidden menu. */
+function TopBar({ current }: { current?: string }) {
   return (
     <header className="bar f-id">
       <div className="wrap bar-in">
@@ -72,46 +41,25 @@ function TopBar({ home }: { home: boolean }) {
           <img src="/headshot.png" alt="" width={34} height={34} />
           <span>Yash Sharma</span>
         </a>
-        <nav className="bar-nav" aria-label="Sections">
+        <nav className="bar-nav" aria-label="Main">
           {NAV.map((n) => (
-            <a key={n.id} href={to(n.id)} aria-current={active === n.id ? 'true' : undefined}>{n.label}</a>
+            <a key={n.href} href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-        <div className="bar-act">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark">
-            <Moon size={19} className="i-moon" aria-hidden />
-            <Sun size={19} className="i-sun" aria-hidden />
-          </button>
-          <button
-            type="button"
-            className="icon-btn menu-btn"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
-          </button>
-        </div>
+        <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch between light and dark">
+          <Moon size={19} className="i-moon" aria-hidden />
+          <Sun size={19} className="i-sun" aria-hidden />
+        </button>
       </div>
-      {open && (
-        <div className="wrap menu">
-          <nav aria-label="Menu">
-            {NAV.map((n) => (
-              <a key={n.id} href={to(n.id)} onClick={() => setOpen(false)}>{n.label}</a>
-            ))}
-          </nav>
-          <div className="menu-cv"><Resumes /></div>
-        </div>
-      )}
     </header>
   );
 }
 
-export function SiteShell({ children, home = false }: { children: React.ReactNode; home?: boolean }) {
+export function SiteShell({ children, current }: { children: React.ReactNode; current?: string }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <TopBar home={home} />
+      <TopBar current={current} />
       <main id="main">{children}</main>
       <footer className="f-id">
         <div className="wrap foot">

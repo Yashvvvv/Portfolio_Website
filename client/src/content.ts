@@ -15,24 +15,6 @@ export const SITE = {
   web3formsKey: 'a23f2cb5-f274-44ea-b89b-7757618d7f3b',
 };
 
-export const DECISIONS = [
-  {
-    title: 'Event photos live in Postgres, not S3. For now.',
-    body: 'A few hundred KB per event at demo scale is cheap and keeps one system to run. I wrote the trigger for moving into the code: thousands of events.',
-    tag: 'VenueSync',
-  },
-  {
-    title: 'A pessimistic lock for seats, optimistic versioning for edits.',
-    body: 'A seat is a hot row where a lost race costs money, so buyers queue for it. Event edits rarely collide, so a stale write gets a 409 and a retry instead.',
-    tag: 'VenueSync',
-  },
-  {
-    title: 'Kotlin Multiplatform at work, Android-only at home. On purpose.',
-    body: 'At AppStorys three SDKs were drifting apart, so a shared core paid for itself. VenueSync has one mobile client, so KMP would only have added toolchain cost.',
-    tag: 'Trade-off',
-  },
-];
-
 export const PROCESS = [
   { title: 'You describe it', body: 'Use the form, email or LinkedIn. I reply within 24 hours.' },
   { title: 'Scope in writing', body: "What I'll build, what I won't, the timeline and a fixed quote." },
@@ -48,14 +30,38 @@ export const SKILLS = [
   { title: 'Also', skills: ['Flutter / Dart', 'React Native', 'Docker', 'Cloudflare', 'Render', 'n8n'] },
 ];
 
-export const EARLIER = [
-  { title: 'GCET Connect', desc: 'College assistant: streaming Gemini chat and an MCQ generator', year: '2025' },
-  { title: 'ReadSphere', desc: 'Android book companion on Firebase, with deliberate motion design', year: '2025' },
-  { title: 'NexusNotes', desc: 'The same JWT notes API written twice: Kotlin/Spring and Python/FastAPI', year: '2025' },
-  { title: 'SubtitlesGen', desc: 'Whisper-based subtitle generator', year: '2025' },
-  { title: 'Hospital Management', desc: 'Spring Boot + JPA backend with JWT role-based access, React + TS frontend', year: '2023' },
+export const EARLIER: { title: string; desc: string; year: string; href?: string }[] = [
+  { title: 'GCET Connect', desc: 'College assistant: streaming Gemini chat and an MCQ generator', year: '2025', href: 'https://github.com/Yashvvvv/GCET_CONNECT' },
+  { title: 'ReadSphere', desc: 'Android book companion on Firebase, with deliberate motion design', year: '2025', href: 'https://github.com/Yashvvvv/ReadSphere' },
+  { title: 'NexusNotes', desc: 'The same JWT notes API written twice: Kotlin/Spring and Python/FastAPI', year: '2025', href: 'https://github.com/Yashvvvv/NexusNotesWebApp' },
+  { title: 'SubtitlesGen', desc: 'Whisper-based subtitle generator', year: '2025', href: 'https://github.com/Yashvvvv/SubtitlesGen' },
+  { title: 'Hospital Management', desc: 'Spring Boot + JPA backend with JWT role-based access', year: '2025', href: 'https://github.com/Yashvvvv/Hospital_Management' },
   { title: 'Android practice apps', desc: 'Weather, voice assistant, blog reader', year: '2024–25' },
 ];
+
+/** Home page: the short version of EXPERIENCE plus the degree. Dates match the resume. */
+export const TIMELINE = [
+  { title: 'AppStorys', role: 'Android Developer, full time', period: 'Dec 2025 – now' },
+  { title: 'GDG on Campus GCET', role: 'App Development Lead', period: 'Sep 2024 – Jul 2025' },
+  { title: 'Galgotias College', role: 'B.Tech, AI & Machine Learning', period: '2022 – 2026' },
+];
+
+export const EXPERIENCE: { role: string; org: string; period: string; points?: string[]; slug?: string }[] = [
+  {
+    role: 'Android Developer',
+    org: 'AppStorys (AppVersal Pvt. Ltd.)',
+    period: 'Dec 2025 to present',
+    points: [
+      'Ship features across ~15 campaign formats in an in-app engagement SDK that runs inside other companies\' apps. I built the scratch-card and spin-the-wheel formats.',
+      'Moved the logic of three separate SDKs into one Kotlin Multiplatform core, with Flutter and React Native bridges, published as ~30 alpha releases.',
+      'Built a campaign QA tool in Node.js that checks each campaign from the dashboard to the rendered screen on all three SDKs. It caught two host-crashing bugs before release.',
+    ],
+    slug: 'kmp-sdk',
+  },
+  { role: 'App Development Lead', org: 'GDG on Campus GCET', period: 'Sep 2024 to Jul 2025' },
+];
+
+export const RECOGNITION = ['Smart India Hackathon finalist', 'Best Beginner Team, Hack This Fall 4.0', '500+ DSA problems solved'];
 
 export type Shot = { src: string; alt: string; w: number; h: number; mobile?: boolean };
 

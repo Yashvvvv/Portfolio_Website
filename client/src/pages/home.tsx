@@ -1,37 +1,13 @@
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SiteShell, Resumes } from '@/components/site-shell';
 import { SharedCore } from '@/components/shared-core';
 import { RaceDemo } from '@/components/race-demo';
 import { ContactForm } from '@/components/contact-form';
-import { SITE, DECISIONS, PROCESS, SKILLS, EARLIER, caseBySlug } from '@/content';
+import { CaseLink, MoreLink, OutLink, Phone } from '@/components/bits';
+import { SITE, PROCESS, TIMELINE, caseBySlug } from '@/content';
 
 const venuesync = caseBySlug('venuesync')!;
 const pharmalens = caseBySlug('pharmalens')!;
-
-function Phone({ src, alt, w = 330, h = 733, eager = false }: { src: string; alt: string; w?: number; h?: number; eager?: boolean }) {
-  return (
-    <figure className="phone">
-      <img src={src} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} />
-    </figure>
-  );
-}
-
-function CaseLink({ slug }: { slug: string }) {
-  return (
-    <a className="btn btn-main" href={`/work/${slug}`}>
-      Read the case study <ArrowRight size={17} className="arrow" aria-hidden />
-    </a>
-  );
-}
-
-function OutLink({ href, children }: { href?: string; children: string }) {
-  return (
-    <a className="lnk" href={href} target="_blank" rel="noopener noreferrer">
-      {children} <ArrowUpRight size={16} aria-hidden />
-    </a>
-  );
-}
 
 function Intro() {
   return (
@@ -41,8 +17,8 @@ function Intro() {
         <div className="hero-row">
           <div>
             <p>
-              A year shipping a production SDK that runs inside other companies' apps. On my own time I built VenueSync, a live
-              ticketing product.
+              I'm Yash Sharma. A year shipping a production SDK that runs inside other companies' apps, in Kotlin, Jetpack
+              Compose and Kotlin Multiplatform. Spring Boot and React on my own products.
             </p>
             <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
           </div>
@@ -67,39 +43,17 @@ function Intro() {
 function Work() {
   return (
     <section id="work" className="band f-tint">
-      <div className="wrap">
-        <div className="work-g">
-          <div>
-            <h2>One Kotlin core, three SDKs</h2>
-            <p className="role">Android Developer at AppStorys (AppVersal Pvt. Ltd.), Dec 2025 to present</p>
-            <p>
-              Marketers design a story, survey or scratch card on a dashboard. The SDK renders it natively inside the client's
-              app, with no app release.
-            </p>
-            <p>
-              The Android, Flutter and React Native SDKs each re-implemented the same logic and drifted apart. I moved it into
-              one Kotlin Multiplatform core behind one facade.
-            </p>
-            <div className="links"><CaseLink slug="kmp-sdk" /></div>
-          </div>
-          <SharedCore />
+      <div className="wrap work-g">
+        <div>
+          <h2>One Kotlin core, three SDKs</h2>
+          <p className="role">Android Developer at AppStorys, Dec 2025 to present</p>
+          <p>
+            The Android, Flutter and React Native SDKs each re-implemented the same logic and drifted apart. I moved it into one
+            Kotlin Multiplatform core behind one facade.
+          </p>
+          <div className="links"><CaseLink slug="kmp-sdk" /></div>
         </div>
-        <div className="pair">
-          <div>
-            <h3>Campaigns that draw over any app</h3>
-            <p>
-              Compose UI that renders on top of any host screen without owning its navigation, across ~15 campaign formats. I
-              built the scratch-card and spin-the-wheel ones.
-            </p>
-          </div>
-          <div>
-            <h3>Campaign QA tool</h3>
-            <p>
-              A Node.js side project that checks each campaign from the dashboard to the rendered screen on all three SDKs. It
-              caught two host-crashing bugs before release.
-            </p>
-          </div>
-        </div>
+        <SharedCore />
       </div>
     </section>
   );
@@ -109,23 +63,12 @@ function VenueSync() {
   return (
     <section id="products" className="band f-vs">
       <div className="wrap">
-        <h2>VenueSync <span className="tagline">Event ticketing that doesn't oversell</span></h2>
         <div className="vs-g">
-          <figure className="shot">
-            <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1440} height={900} loading="lazy" />
-          </figure>
           <div>
+            <h2>VenueSync <span className="tagline">Event ticketing that doesn't oversell</span></h2>
             <p>
-              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API.
-            </p>
-            <h3>The hard part</h3>
-            <p>
-              Many buyers, a fixed number of seats, no overselling. And tickets that still open at a door with bad signal.
-            </p>
-            <h3>What I built</h3>
-            <p>
-              Row locks on seats, idempotent purchase, encrypted offline tickets and a QR scanner. 66 test classes run in CI on
-              every PR.
+              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API,
+              and 66 test classes in CI on every PR.
             </p>
             <div className="links">
               <CaseLink slug="venuesync" />
@@ -133,6 +76,9 @@ function VenueSync() {
               <OutLink href={venuesync.github}>Code</OutLink>
             </div>
           </div>
+          <a className="shot" href="/work/venuesync" aria-label="VenueSync case study">
+            <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1440} height={900} loading="lazy" />
+          </a>
         </div>
         <RaceDemo className="race-below" />
       </div>
@@ -150,7 +96,6 @@ function PharmaLens() {
             Billing and stock for Indian chemists plus an app for their customers, on one Spring Boot backend that keeps every
             shop's data separate.
           </p>
-          <p className="strong">200 concurrent sales of 50 units sell exactly 50, in CI.</p>
           <div className="links">
             <CaseLink slug="pharmalens" />
             <OutLink href={pharmalens.github}>Code</OutLink>
@@ -166,89 +111,21 @@ function PharmaLens() {
   );
 }
 
-/** On phones the list starts folded, so the page stays short. Wider screens always show it. */
-function Earlier() {
-  const [open, setOpen] = useState(false);
-  return (
-    <section className="band">
-      <div className="wrap split">
-        <div>
-          <h2>Earlier projects I learned on</h2>
-          <p className="mt-3"><OutLink href={SITE.github}>Everything else on GitHub</OutLink></p>
-        </div>
-        <div>
-          <button type="button" className="btn btn-line rows-toggle" aria-expanded={open} aria-controls="earlier-list" onClick={() => setOpen((v) => !v)}>
-            {open ? 'Hide earlier projects' : `Show ${EARLIER.length} earlier projects`}
-          </button>
-          <ul id="earlier-list" className={`rows${open ? ' is-open' : ''}`}>
-            {EARLIER.map((p) => (
-              <li key={p.title}><b>{p.title}</b><span>{p.desc}</span><time>{p.year}</time></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Decisions() {
-  return (
-    <section id="thinking" className="band f-tint">
-      <div className="wrap split">
-        <h2>Decisions I'd defend</h2>
-        <div>
-          {DECISIONS.map((d) => (
-            <details key={d.title} className="decision">
-              <summary><span>{d.title}</span><em>{d.tag}</em><Plus size={20} aria-hidden /></summary>
-              <p>{d.body}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   return (
     <section id="about" className="band">
-      <div className="wrap">
-        <div className="split">
-          <h2>What I use day to day</h2>
-          <dl className="skills">
-            {SKILLS.map((c) => (
-              <div key={c.title}><dt>{c.title}</dt><dd>{c.skills.join(', ')}</dd></div>
-            ))}
-          </dl>
+      <div className="wrap split">
+        <div>
+          <h2>Where I've been</h2>
+          <p className="split-link"><MoreLink href="/about">More about me</MoreLink></p>
         </div>
-        <div className="split">
-          <h2>A bit about me</h2>
-          <div className="duo">
-            <div className="prose-text">
-              <p>
-                I'm an Android developer. I like the part that happens before the feature: where the logic should live, what has
-                to stay native, and how I'll know it works.
-              </p>
-              <p>
-                My own projects are where I practise the backend half, so I can build a whole product when I need to.
-              </p>
-              <p>
-                Away from the keyboard: table tennis most lunch breaks, then anime or a psychological thriller. Attack on Titan is
-                still the one I measure the rest against.
-              </p>
-            </div>
-            <div className="facts">
-              <h3>Education</h3>
-              <p>B.Tech, AI &amp; Machine Learning. Galgotias College of Engineering &amp; Technology, 2022–2026</p>
-              <h3>Recognition</h3>
-              <ul>
-                <li>Smart India Hackathon finalist</li>
-                <li>Best Beginner Team, Hack This Fall 4.0</li>
-                <li>App Dev Lead, GDG on Campus GCET</li>
-                <li>500+ DSA problems solved</li>
-              </ul>
-            </div>
-          </div>
+        <div>
+          <ul className="rows">
+            {TIMELINE.map((t) => (
+              <li key={t.title}><b>{t.title}</b><span>{t.role}</span><time>{t.period}</time></li>
+            ))}
+          </ul>
+          <p className="rows-end"><MoreLink href="/projects">See all my projects</MoreLink></p>
         </div>
       </div>
     </section>
@@ -279,13 +156,11 @@ function Contact() {
 
 export default function Home() {
   return (
-    <SiteShell home>
+    <SiteShell>
       <Intro />
       <Work />
       <VenueSync />
       <PharmaLens />
-      <Earlier />
-      <Decisions />
       <About />
       <Contact />
     </SiteShell>

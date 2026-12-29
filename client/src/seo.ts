@@ -70,8 +70,30 @@ const HOME: PageMeta = {
   ],
 };
 
+const subPage = (path: string, name: string, title: string, description: string, type: string): PageMeta => ({
+  ...HOME,
+  path,
+  title,
+  description,
+  jsonLd: [
+    { '@context': 'https://schema.org', '@type': type, name, url: `${SITE.url}${path}`, description, inLanguage: 'en', about: PERSON },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name, item: `${SITE.url}${path}` },
+      ],
+    },
+  ],
+});
+
 export const PAGES: PageMeta[] = [
   HOME,
+  subPage('/projects', 'Projects', 'Projects: Android apps, Spring Boot backends and a Kotlin Multiplatform SDK | Yash Sharma',
+    'VenueSync, PharmaLens / MedAssist and a Kotlin Multiplatform SDK at AppStorys, plus earlier Android and Spring Boot projects by Yash Sharma.', 'CollectionPage'),
+  subPage('/about', 'About', 'About Yash Sharma | Android developer, Kotlin and Spring Boot',
+    'Yash Sharma is an Android developer at AppStorys working in Kotlin, Jetpack Compose and Kotlin Multiplatform. Experience, skills, education and resumes.', 'AboutPage'),
   ...CASE_STUDIES.map<PageMeta>((cs) => ({
     path: `/work/${cs.slug}`,
     title: `${cs.seoTitle} | Yash Sharma`,
@@ -100,7 +122,7 @@ export const PAGES: PageMeta[] = [
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-          { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE.url}/#products` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE.url}/projects` },
           { '@type': 'ListItem', position: 3, name: cs.name, item: `${SITE.url}/work/${cs.slug}` },
         ],
       },
