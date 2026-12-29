@@ -64,7 +64,7 @@ export function ContactForm() {
     return (
       <div className="form justify-items-start" role="status">
         <Check size={34} aria-hidden />
-        <h3 className="text-2xl">Got it. I'll reply within a day.</h3>
+        <h3>Got it. I'll reply within a day.</h3>
         <p>If it's urgent, email me directly at {SITE.email}.</p>
         <button type="button" className="lnk" onClick={() => setState('idle')}>Send another message</button>
       </div>

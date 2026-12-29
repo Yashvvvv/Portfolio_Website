@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import { SiteShell, Resumes } from '@/components/site-shell';
 import { SharedCore } from '@/components/shared-core';
@@ -40,8 +41,8 @@ function Intro() {
         <div className="hero-row">
           <div>
             <p>
-              Nearly a year shipping a production SDK that runs inside other companies' apps. On my own time I build whole
-              products: VenueSync is live with a web app, an Android app and a Spring Boot API.
+              A year shipping a production SDK that runs inside other companies' apps. On my own time I built VenueSync, a live
+              ticketing product.
             </p>
             <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
           </div>
@@ -55,7 +56,7 @@ function Intro() {
             <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1440} height={900} />
           </figure>
           <Phone src="/work/medassist-dashboard.webp" alt="MedAssist staff app: pharmacy dashboard" eager />
-          <Phone src="/work/venuesync-mobile.webp" alt="VenueSync on a phone" w={780} h={1688} eager />
+          <Phone src="/work/venuesync-mobile.webp" alt="VenueSync website on a phone" w={780} h={1688} eager />
           <Phone src="/work/medassist-explore.webp" alt="MedAssist customer app: explore" eager />
         </div>
       </div>
@@ -72,13 +73,12 @@ function Work() {
             <h2>One Kotlin core, three SDKs</h2>
             <p className="role">Android Developer at AppStorys (AppVersal Pvt. Ltd.), Dec 2025 to present</p>
             <p>
-              An in-app engagement SDK: marketers design a story, survey or scratch card on a dashboard, and the SDK renders
-              it natively inside the client's app with no app release.
+              Marketers design a story, survey or scratch card on a dashboard. The SDK renders it natively inside the client's
+              app, with no app release.
             </p>
             <p>
-              The Android, Flutter and React Native SDKs each re-implemented the same networking, models and campaign rules,
-              and drifted apart. I split the SDK's god object first, because a class that also draws pixels can't be shared,
-              then moved the logic into a Kotlin Multiplatform core behind one facade.
+              The Android, Flutter and React Native SDKs each re-implemented the same logic and drifted apart. I moved it into
+              one Kotlin Multiplatform core behind one facade.
             </p>
             <div className="links"><CaseLink slug="kmp-sdk" /></div>
           </div>
@@ -88,16 +88,15 @@ function Work() {
           <div>
             <h3>Campaigns that draw over any app</h3>
             <p>
-              Compose overlay UI that renders on top of arbitrary host screens without owning their navigation:
-              unidirectional state, lifecycle-safe side effects, recomposition-aware rendering. Shipped across ~15 campaign
-              formats: stories, surveys, CSAT, modals, PIP video. I built the scratch-card and spin-the-wheel formats.
+              Compose UI that renders on top of any host screen without owning its navigation, across ~15 campaign formats. I
+              built the scratch-card and spin-the-wheel ones.
             </p>
           </div>
           <div>
             <h3>Campaign QA tool</h3>
             <p>
-              A Node.js side project that checks each campaign from the dashboard to the rendered screen on all three SDKs,
-              using Paparazzi screenshots and Maestro device flows. It caught two host-crashing bugs before release.
+              A Node.js side project that checks each campaign from the dashboard to the rendered screen on all three SDKs. It
+              caught two host-crashing bugs before release.
             </p>
           </div>
         </div>
@@ -113,7 +112,7 @@ function VenueSync() {
         <h2>VenueSync <span className="tagline">Event ticketing that doesn't oversell</span></h2>
         <div className="vs-g">
           <figure className="shot">
-            <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1440} height={900} loading="lazy" />
+            <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1440} height={900} loading="lazy" />
           </figure>
           <div>
             <p>
@@ -121,13 +120,12 @@ function VenueSync() {
             </p>
             <h3>The hard part</h3>
             <p>
-              Selling a fixed number of seats to many buyers at once without overselling, and keeping tickets usable at a
-              door with bad signal.
+              Many buyers, a fixed number of seats, no overselling. And tickets that still open at a door with bad signal.
             </p>
             <h3>What I built</h3>
             <p>
-              Pessimistic locking on seats, idempotent purchase, optimistic <code>@Version</code> on edits, and an Android
-              app with encrypted offline tickets and a QR scanner. 66 test classes run in CI on every PR.
+              Row locks on seats, idempotent purchase, encrypted offline tickets and a QR scanner. 66 test classes run in CI on
+              every PR.
             </p>
             <div className="links">
               <CaseLink slug="venuesync" />
@@ -149,8 +147,8 @@ function PharmaLens() {
         <div>
           <h2>PharmaLens <span className="tagline">Multi-tenant pharmacy software, with the MedAssist Android app</span></h2>
           <p>
-            Pharmacy software for Indian chemists plus a customer app, on one Spring Boot backend. Tenancy resolved from the
-            JWT, first-expiry-first stock under row locks, GST invoices.
+            Billing and stock for Indian chemists plus an app for their customers, on one Spring Boot backend that keeps every
+            shop's data separate.
           </p>
           <p className="strong">200 concurrent sales of 50 units sell exactly 50, in CI.</p>
           <div className="links">
@@ -168,7 +166,9 @@ function PharmaLens() {
   );
 }
 
+/** On phones the list starts folded, so the page stays short. Wider screens always show it. */
 function Earlier() {
+  const [open, setOpen] = useState(false);
   return (
     <section className="band">
       <div className="wrap split">
@@ -176,11 +176,16 @@ function Earlier() {
           <h2>Earlier projects I learned on</h2>
           <p className="mt-3"><OutLink href={SITE.github}>Everything else on GitHub</OutLink></p>
         </div>
-        <ul className="rows">
-          {EARLIER.map((p) => (
-            <li key={p.title}><b>{p.title}</b><span>{p.desc}</span><time>{p.year}</time></li>
-          ))}
-        </ul>
+        <div>
+          <button type="button" className="btn btn-line rows-toggle" aria-expanded={open} aria-controls="earlier-list" onClick={() => setOpen((v) => !v)}>
+            {open ? 'Hide earlier projects' : `Show ${EARLIER.length} earlier projects`}
+          </button>
+          <ul id="earlier-list" className={`rows${open ? ' is-open' : ''}`}>
+            {EARLIER.map((p) => (
+              <li key={p.title}><b>{p.title}</b><span>{p.desc}</span><time>{p.year}</time></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -221,16 +226,15 @@ function About() {
           <div className="duo">
             <div className="prose-text">
               <p>
-                I'm an Android developer. I like the part of engineering that happens before the feature: deciding where the
-                logic should live, what has to stay native, and how I'll know it works.
+                I'm an Android developer. I like the part that happens before the feature: where the logic should live, what has
+                to stay native, and how I'll know it works.
               </p>
               <p>
-                My own projects are where I practise the backend half, so I can talk to the server team in their language and
-                build a whole product when I need to.
+                My own projects are where I practise the backend half, so I can build a whole product when I need to.
               </p>
               <p>
-                Away from the keyboard I'm at the table tennis table most lunch breaks, and in the evenings usually halfway
-                through an anime or a psychological thriller. Attack on Titan is still the one I measure the rest against.
+                Away from the keyboard: table tennis most lunch breaks, then anime or a psychological thriller. Attack on Titan is
+                still the one I measure the rest against.
               </p>
             </div>
             <div className="facts">

@@ -34,7 +34,7 @@ export const DECISIONS = [
 ];
 
 export const PROCESS = [
-  { title: 'You describe it', body: 'The form below, email or LinkedIn. I reply within 24 hours.' },
+  { title: 'You describe it', body: 'Use the form, email or LinkedIn. I reply within 24 hours.' },
   { title: 'Scope in writing', body: "What I'll build, what I won't, the timeline and a fixed quote." },
   { title: 'Weekly demos', body: 'You see working software every week, not a status update.' },
   { title: 'You own it', body: 'Code in your GitHub and accounts in your name from day one.' },
@@ -95,7 +95,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Organizers publish events, attendees buy tickets, and door staff scan QR codes at the entrance. One Spring Boot API serves a React web app and a native Android app.',
     shots: [
       { src: '/work/venuesync-classic.webp', alt: 'VenueSync web app, Classic look: event discovery with Indian demo events', w: 1440, h: 900 },
-      { src: '/work/venuesync-mobile.webp', alt: 'VenueSync on a phone', w: 780, h: 1688, mobile: true },
+      { src: '/work/venuesync-mobile.webp', alt: 'VenueSync website on a phone', w: 780, h: 1688, mobile: true },
       { src: '/work/venuesync-chooser.webp', alt: 'VenueSync first screen: pick the Hype or the Classic experience', w: 1440, h: 900 },
     ],
     facts: [

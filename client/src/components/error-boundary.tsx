@@ -24,7 +24,7 @@ export class ErrorBoundary extends React.Component<React.PropsWithChildren<{}>, 
       return (
         <div className="min-h-screen grid place-items-center p-6">
           <div className="max-w-md text-center">
-            <h1 className="text-3xl mb-3">Something went wrong</h1>
+            <h1 className="mb-3">Something went wrong</h1>
             <p className="mb-6">
               {this.state.error?.message || 'An unexpected error occurred.'}
             </p>

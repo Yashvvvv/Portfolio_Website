@@ -7,8 +7,8 @@ const NAV = [
   { id: 'products', label: 'Products' },
   { id: 'thinking', label: 'Decisions' },
   { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ];
-const TRACKED = [...NAV.map((n) => n.id), 'contact'];
 
 /** Active section = the last one whose top has passed a third of the viewport. Empty above the first. */
 function useActiveSection(enabled: boolean) {
@@ -18,7 +18,7 @@ function useActiveSection(enabled: boolean) {
     const onScroll = () => {
       const line = window.innerHeight / 3;
       let current = '';
-      for (const id of TRACKED) {
+      for (const { id } of NAV) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
@@ -82,7 +82,6 @@ function TopBar({ home }: { home: boolean }) {
             <Moon size={19} className="i-moon" aria-hidden />
             <Sun size={19} className="i-sun" aria-hidden />
           </button>
-          <a className="btn btn-main" href={to('contact')}>Start a project</a>
           <button
             type="button"
             className="icon-btn menu-btn"
