@@ -34,7 +34,7 @@ const HOME: PageMeta = {
   path: '/',
   title: 'Yash Sharma | Android & Full-Stack Developer (Kotlin, Compose, Spring Boot)',
   description:
-    'Android and full-stack developer in India building Kotlin/Jetpack Compose apps and the Spring Boot backends behind them. Kotlin Multiplatform SDK work at AppStorys. Open to full-time roles and freelance projects.',
+    'Android and full-stack developer in India building Kotlin/Jetpack Compose apps and the Spring Boot backends behind them. Kotlin and Flutter SDK work at AppStorys. Open to full-time roles and freelance projects.',
   image: `${SITE.url}/og.png`,
   imageAlt: 'Yash Sharma, Android and full-stack developer',
   type: 'website',
@@ -90,10 +90,10 @@ const subPage = (path: string, name: string, title: string, description: string,
 
 export const PAGES: PageMeta[] = [
   HOME,
-  subPage('/projects', 'Projects', 'Projects: Android apps, Spring Boot backends and a Kotlin Multiplatform SDK | Yash Sharma',
-    'VenueSync, PharmaLens / MedAssist and a Kotlin Multiplatform SDK at AppStorys, plus earlier Android and Spring Boot projects by Yash Sharma.', 'CollectionPage'),
+  subPage('/projects', 'Projects', 'Projects: Android and Flutter SDKs, Android apps and Spring Boot backends | Yash Sharma',
+    'Android and Flutter SDK work at AppStorys, VenueSync, PharmaLens / MedAssist, a Kotlin Multiplatform core, and more Android and Spring Boot projects by Yash Sharma.', 'CollectionPage'),
   subPage('/about', 'About', 'About Yash Sharma | Android developer, Kotlin and Spring Boot',
-    'Yash Sharma is an Android developer at AppStorys working in Kotlin, Jetpack Compose and Kotlin Multiplatform. Experience, skills, education and resumes.', 'AboutPage'),
+    'Yash Sharma is an Android developer at AppStorys working on Kotlin and Flutter SDKs. Experience, skills, education and resumes.', 'AboutPage'),
   ...CASE_STUDIES.map<PageMeta>((cs) => ({
     path: `/work/${cs.slug}`,
     title: `${cs.seoTitle} | Yash Sharma`,
@@ -112,8 +112,8 @@ export const PAGES: PageMeta[] = [
         mainEntityOfPage: `${SITE.url}/work/${cs.slug}`,
         author: PERSON,
         publisher: { '@id': `${SITE.url}/#person` },
-        datePublished: '2026-11-04',
-        dateModified: '2026-11-04',
+        datePublished: cs.published ?? '2026-11-04',
+        dateModified: '2026-12-29',
         keywords: cs.stack.join(', '),
         inLanguage: 'en',
       },

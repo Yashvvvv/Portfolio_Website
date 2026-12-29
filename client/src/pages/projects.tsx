@@ -1,7 +1,8 @@
 import { SiteShell } from '@/components/site-shell';
 import { SharedCore } from '@/components/shared-core';
-import { CaseLink, OutLink, Phone } from '@/components/bits';
-import { EARLIER, SITE, caseBySlug } from '@/content';
+import { SdkMap } from '@/components/sdk-map';
+import { CaseLink, OutLink, Phone, SmallProjects } from '@/components/bits';
+import { APPS, BACKENDS, SITE, caseBySlug } from '@/content';
 
 const venuesync = caseBySlug('venuesync')!;
 const pharmalens = caseBySlug('pharmalens')!;
@@ -12,12 +13,21 @@ export default function Projects() {
       <section className="page-head f-id">
         <div className="wrap">
           <h1>Projects</h1>
-          <p>Two products I built myself and one SDK I work on full time. Each has a write-up of what was hard and why I built it that way.</p>
+          <p>The SDKs I work on at AppStorys, two products I built myself, and the apps and backends that came before them.</p>
         </div>
       </section>
 
       <section className="band">
         <div className="wrap tiles">
+          <article className="tile tile-wide f-tint">
+            <div>
+              <h2>Android and Flutter SDKs</h2>
+              <p>My day job at AppStorys: campaign formats drawn inside other companies' apps, built in Kotlin and brought across to Flutter.</p>
+              <div className="links"><CaseLink slug="appstorys-sdk" /></div>
+            </div>
+            <SdkMap />
+          </article>
+
           <article className="tile tile-wide f-vs">
             <div>
               <h2>VenueSync</h2>
@@ -47,8 +57,8 @@ export default function Projects() {
           </article>
 
           <article className="tile f-tint">
-            <h2>One Kotlin core, three SDKs</h2>
-            <p>My work at AppStorys: moving three drifting SDKs onto one Kotlin Multiplatform core. Company code, so the write-up stays at architecture level.</p>
+            <h2>One Kotlin core for three SDKs</h2>
+            <p>A Kotlin Multiplatform core I designed and built for the AppStorys SDKs. ~30 alpha releases; client apps still run the separate SDKs.</p>
             <div className="links"><CaseLink slug="kmp-sdk" /></div>
             <SharedCore />
           </article>
@@ -58,18 +68,17 @@ export default function Projects() {
       <section className="band f-tint">
         <div className="wrap split">
           <div>
-            <h2>Earlier projects I learned on</h2>
+            <h2>Android apps</h2>
             <p className="split-link"><OutLink href={SITE.github}>Everything on GitHub</OutLink></p>
           </div>
-          <ul className="rows">
-            {EARLIER.map((p) => (
-              <li key={p.title}>
-                {p.href ? <OutLink href={p.href}>{p.title}</OutLink> : <b>{p.title}</b>}
-                <span>{p.desc}</span>
-                <time>{p.year}</time>
-              </li>
-            ))}
-          </ul>
+          <SmallProjects items={APPS} />
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap split">
+          <h2>Backends and web</h2>
+          <SmallProjects items={BACKENDS} />
         </div>
       </section>
     </SiteShell>

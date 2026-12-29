@@ -31,3 +31,13 @@ export function MoreLink({ href, children }: { href: string; children: string })
     </a>
   );
 }
+
+export function SmallProjects({ items }: { items: { title: string; desc: string; year: string; href: string }[] }) {
+  return (
+    <ul className="rows">
+      {items.map((p) => (
+        <li key={p.title}><OutLink href={p.href}>{p.title}</OutLink><span>{p.desc}</span><time>{p.year}</time></li>
+      ))}
+    </ul>
+  );
+}

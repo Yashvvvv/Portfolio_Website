@@ -126,7 +126,7 @@
 .f-ph { background: var(--ph); color: var(--ph-ink); --focus: #ffffff; }
 
 [data-theme='dark'] .f-tint { --soft: #dbe7e0; --line: #6b8b78; --focus: #c9f0d6; }
-[data-theme='dark'] .core-top { --soft: #f1f8f3; }
+[data-theme='dark'] :is(.core-top, .sdks-top) { --soft: #f1f8f3; }
 
 /* Section breaks: every section curves over the one before it, so each join reads as a new part.
    Case studies have centred text blocks between their fields, so there the curve is drawn by the field itself. */
@@ -231,6 +231,16 @@ a:hover > .arrow, button:hover > .arrow { transform: translateX(3px); }
 .core-base b { font-size: var(--t-h3); }
 .core-base ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 20px; margin-top: 14px; font-size: var(--t-small); color: var(--id-soft); }
 
+/* The SDK map: solid cards are in client apps today, the dashed line leads to the alpha core */
+.sdks-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sdks-top > div { padding: 22px 20px; border-radius: 14px; background: var(--tint-card); }
+.sdks span { display: block; margin-top: 4px; font-size: var(--t-small); color: var(--soft); }
+.sdks .sdks-top p { margin-top: 12px; color: var(--ink); }
+.sdks-wire { width: 50%; height: 36px; margin-inline: auto; border-inline: 2px dashed var(--wire); }
+.sdks-base { padding: 24px; border-radius: 18px; background: var(--id); color: var(--id-ink); }
+.sdks-base em { margin-left: 8px; padding: 3px 11px; border-radius: 99px; background: var(--pop); color: var(--pop-ink); font-size: var(--t-small); font-style: normal; font-weight: 600; letter-spacing: 0; vertical-align: 2px; }
+.sdks .sdks-base p { max-width: 60ch; margin-top: 10px; color: var(--id-soft); }
+
 /* Products */
 /* Large headings are the project names only. */
 #work h2, #products h2, #pharmalens h2 { font-size: var(--t-l); }
@@ -265,7 +275,6 @@ a.shot:hover img { transform: scale(1.02); }
 .rows .lnk { min-height: 0; margin-block: -9px; padding-block: 9px; justify-self: start; }
 .rows-end { margin-top: 12px; }
 .split-link { margin-top: 12px; }
-.rows time { font-variant-numeric: tabular-nums; }
 .skills > div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .skills dt { font-weight: 600; }
 .skills dd { color: var(--soft); }
@@ -280,7 +289,7 @@ a.shot:hover img { transform: scale(1.02); }
 .tile .links { margin-top: 22px; }
 .tile.f-vs p { color: var(--vs-soft); }
 .tile.f-ph p { color: var(--ph-soft); }
-.tile.f-tint p { color: var(--soft); }
+.tile.f-tint > p, .tile.f-tint > div:first-child > p { color: var(--soft); }
 .tile .core { margin-top: auto; padding-top: 36px; }
 .tile-phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); height: clamp(260px, 27vw, 380px); margin: 36px clamp(0px, 3vw, 44px) calc(-1 * clamp(24px, 3.4vw, 48px)); }
 .tile-phones .phone:last-child { margin-top: 48px; }
@@ -392,6 +401,8 @@ a.shot:hover img { transform: scale(1.02); }
   .links > .btn-line { flex: 1; padding-inline: 6px; }
   .form-two { grid-template-columns: 1fr; }
   .core-top { gap: 6px; }
+  .sdks-top { grid-template-columns: minmax(0, 1fr); }
+  .sdks-wire { width: 0; height: 28px; border-right: 0; }
   .core-top > div { padding: 14px 11px; }
   .core-base ul { grid-template-columns: 1fr 1fr; }
   .skills > div { grid-template-columns: 1fr; gap: 2px; }

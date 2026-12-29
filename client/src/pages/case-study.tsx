@@ -6,7 +6,7 @@ import { CASE_STUDIES, type CaseStudy, type Shot } from '@/content';
 import NotFound from '@/pages/not-found';
 
 /** Each project keeps the colour field it has on the home page. */
-const FIELD: Record<string, string> = { venuesync: 'f-vs', pharmalens: 'f-ph', 'kmp-sdk': 'f-id' };
+const FIELD: Record<string, string> = { venuesync: 'f-vs', pharmalens: 'f-ph', 'kmp-sdk': 'f-id', 'appstorys-sdk': 'f-id' };
 
 function PhoneShot({ s }: { s: Shot }) {
   return (
@@ -65,11 +65,16 @@ function Header({ cs }: { cs: CaseStudy }) {
         <h1>{cs.title}</h1>
         <p className="cs-meta">{cs.kind} · {cs.period}</p>
         <p className="cs-sum">{cs.summary}</p>
-        {(cs.live || cs.github) && (
+        {(cs.live || cs.github || cs.link) && (
           <div className="links">
             {cs.live && (
               <a className="btn btn-main" href={cs.live} target="_blank" rel="noopener noreferrer">
                 Open the live app <ArrowUpRight size={17} aria-hidden />
+              </a>
+            )}
+            {cs.link && (
+              <a className="btn btn-line" href={cs.link.href} target="_blank" rel="noopener noreferrer">
+                {cs.link.label} <ArrowUpRight size={17} aria-hidden />
               </a>
             )}
             {cs.github && (
@@ -130,7 +135,7 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
 
         <div className="wrap cs-body">
           <section className="split">
-            <h2>{cs.slug === 'kmp-sdk' ? 'A note on scope' : "What I'd do next"}</h2>
+            <h2>{FIELD[cs.slug] === 'f-id' ? 'A note on scope' : "What I'd do next"}</h2>
             <ul className="points">{cs.next.map((n) => <li key={n}>{n}</li>)}</ul>
           </section>
           <section className="split">

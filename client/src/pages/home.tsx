@@ -1,9 +1,9 @@
 import { SiteShell, Resumes } from '@/components/site-shell';
-import { SharedCore } from '@/components/shared-core';
+import { SdkMap } from '@/components/sdk-map';
 import { RaceDemo } from '@/components/race-demo';
 import { ContactForm } from '@/components/contact-form';
-import { CaseLink, MoreLink, OutLink, Phone } from '@/components/bits';
-import { SITE, PROCESS, TIMELINE, caseBySlug } from '@/content';
+import { CaseLink, MoreLink, OutLink, Phone, SmallProjects } from '@/components/bits';
+import { SITE, APPS, BACKENDS, CASE_STUDIES, MORE, PROCESS, TIMELINE, caseBySlug } from '@/content';
 
 const venuesync = caseBySlug('venuesync')!;
 const pharmalens = caseBySlug('pharmalens')!;
@@ -16,9 +16,10 @@ function Intro() {
         <div className="hero-row">
           <div>
             <p>
-              I'm Yash Sharma, an Android developer at AppStorys. Kotlin, Compose, Spring Boot.
+              I'm Yash Sharma. At AppStorys I work on Kotlin and Flutter SDKs that run inside other companies' apps. On my own
+              time I build whole products with Jetpack Compose, Spring Boot and React.
             </p>
-            <p>Open to full-time and freelance. Remote or Delhi NCR.</p>
+            <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
           </div>
           <div className="hero-act">
             <Resumes />
@@ -42,14 +43,18 @@ function Work() {
     <section id="work" className="band f-tint">
       <div className="wrap work-g">
         <div>
-          <h2>One Kotlin core, three SDKs</h2>
+          <h2>SDKs that run inside other companies' apps</h2>
           <p className="role">Android Developer at AppStorys, Dec 2025 to present</p>
           <p>
-            Android, Flutter and React Native each had their own copy of the same logic. I moved it into one shared Kotlin core.
+            A marketer designs a story, survey or scratch card on a dashboard, and the SDK draws it inside the client's app with
+            no app release.
           </p>
-          <div className="links"><CaseLink slug="kmp-sdk" /></div>
+          <div className="links">
+            <CaseLink slug="appstorys-sdk" />
+            <MoreLink href="/work/kmp-sdk">The shared core</MoreLink>
+          </div>
         </div>
-        <SharedCore />
+        <SdkMap />
       </div>
     </section>
   );
@@ -63,7 +68,8 @@ function VenueSync() {
           <div>
             <h2>VenueSync <span className="tagline">Event ticketing that doesn't oversell</span></h2>
             <p>
-              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API.
+              Organizers publish, attendees buy, door staff scan QR codes. Live web app, native Android app, Spring Boot API,
+              and 66 test classes in CI on every PR.
             </p>
             <div className="links">
               <CaseLink slug="venuesync" />
@@ -88,7 +94,8 @@ function PharmaLens() {
         <div>
           <h2>PharmaLens <span className="tagline">Billing and stock software for pharmacies</span></h2>
           <p>
-            The MedAssist Android app for shops and their customers, on one backend that keeps every shop's data separate.
+            Billing, stock and GST invoices for Indian chemists, plus the MedAssist Android app for their customers. One Spring
+            Boot backend keeps every shop's data separate.
           </p>
           <div className="links">
             <CaseLink slug="pharmalens" />
@@ -105,9 +112,24 @@ function PharmaLens() {
   );
 }
 
+function More() {
+  const total = CASE_STUDIES.length + APPS.length + BACKENDS.length;
+  return (
+    <section id="more" className="band">
+      <div className="wrap split">
+        <div>
+          <h2>More I've built</h2>
+          <p className="split-link"><MoreLink href="/projects">{`See all ${total} projects`}</MoreLink></p>
+        </div>
+        <SmallProjects items={MORE} />
+      </div>
+    </section>
+  );
+}
+
 function About() {
   return (
-    <section id="about" className="band">
+    <section id="about" className="band f-tint">
       <div className="wrap split">
         <div>
           <h2>Where I've been</h2>
@@ -119,7 +141,6 @@ function About() {
               <li key={t.title}><b>{t.title}</b><span>{t.role}</span><time>{t.period}</time></li>
             ))}
           </ul>
-          <p className="rows-end"><MoreLink href="/projects">See all my projects</MoreLink></p>
         </div>
       </div>
     </section>
@@ -155,6 +176,7 @@ export default function Home() {
       <Work />
       <VenueSync />
       <PharmaLens />
+      <More />
       <About />
       <Contact />
     </SiteShell>

@@ -17,9 +17,9 @@ export const SITE = {
 
 export const PROCESS = [
   { title: 'You describe it', body: 'I reply within 24 hours.' },
-  { title: 'Scope in writing', body: 'What I will build, by when, and a fixed quote.' },
-  { title: 'Weekly demos', body: 'Working software every week.' },
-  { title: 'You own it', body: 'Code and accounts in your name from day one.' },
+  { title: 'Scope in writing', body: "What I'll build, what I won't, the timeline and a fixed quote." },
+  { title: 'Weekly demos', body: 'You see working software every week, not a status update.' },
+  { title: 'You own it', body: 'Code in your GitHub and accounts in your name from day one.' },
 ];
 
 export const SKILLS = [
@@ -30,18 +30,30 @@ export const SKILLS = [
   { title: 'Also', skills: ['Flutter / Dart', 'React Native', 'Docker', 'Cloudflare', 'Render', 'n8n'] },
 ];
 
-export const EARLIER: { title: string; desc: string; year: string; href?: string }[] = [
-  { title: 'GCET Connect', desc: 'College assistant: streaming Gemini chat and an MCQ generator', year: '2025', href: 'https://github.com/Yashvvvv/GCET_CONNECT' },
-  { title: 'ReadSphere', desc: 'Android book companion on Firebase, with deliberate motion design', year: '2025', href: 'https://github.com/Yashvvvv/ReadSphere' },
-  { title: 'NexusNotes', desc: 'The same JWT notes API written twice: Kotlin/Spring and Python/FastAPI', year: '2025', href: 'https://github.com/Yashvvvv/NexusNotesWebApp' },
-  { title: 'SubtitlesGen', desc: 'Whisper-based subtitle generator', year: '2025', href: 'https://github.com/Yashvvvv/SubtitlesGen' },
-  { title: 'Hospital Management', desc: 'Spring Boot + JPA backend with JWT role-based access', year: '2025', href: 'https://github.com/Yashvvvv/Hospital_Management' },
-  { title: 'Android practice apps', desc: 'Weather, voice assistant, blog reader', year: '2024–25' },
+type Small = { title: string; desc: string; year: string; href: string };
+const gh = (repo: string) => `https://github.com/Yashvvvv/${repo}`;
+
+export const APPS: Small[] = [
+  { title: 'GCET Connect', desc: 'College assistant that streams Gemini answers and writes MCQs on any topic.', year: '2025–26', href: gh('GCET_CONNECT') },
+  { title: 'ReadSphere', desc: 'Book tracker on Firebase and Google Books, with notes, ratings and reading stats.', year: '2025–26', href: gh('ReadSphere') },
+  { title: 'Weather', desc: 'Current weather and a 7-day forecast, with city search and favourites saved in Room.', year: '2025', href: gh('jetweatherforecast') },
+  { title: 'Voice Assistant', desc: 'Turns speech into text and answers with Gemini, keeping the conversation in context.', year: '2025', href: gh('Voice-Assistant-App') },
+  { title: 'Vrid', desc: 'Blog reader with paged lists, dark mode and an offline cache.', year: '2024–25', href: gh('Vrid') },
 ];
+
+export const BACKENDS: Small[] = [
+  { title: 'NexusNotes', desc: 'The same notes API with JWT sign-in, written twice: Kotlin/Spring and Python/FastAPI.', year: '2025', href: gh('NexusNotesWebApp') },
+  { title: 'SubtitlesGen', desc: 'Makes subtitles from a video, an audio file or a YouTube link, using Whisper.', year: '2025', href: gh('SubtitlesGen') },
+  { title: 'Hospital Management', desc: 'Spring Boot + JPA API for patients, doctors and appointments, with JWT role-based access.', year: '2025', href: gh('Hospital_Management') },
+  { title: 'ResumeAnalyzer', desc: 'Compares a resume with a job description using Gemini: match score, fit summary, missing skills.', year: '2025', href: gh('ResumeAnalyzer') },
+];
+
+/** Home page: the four worth a first look. */
+export const MORE = [APPS[0], APPS[1], BACKENDS[0], BACKENDS[1]];
 
 /** Home page: the short version of EXPERIENCE plus the degree. Dates match the resume. */
 export const TIMELINE = [
-  { title: 'AppStorys', role: 'Android Developer, full time', period: 'Dec 2025 – now' },
+  { title: 'AppStorys', role: 'Android Developer, Kotlin and Flutter SDKs', period: 'Dec 2025 – now' },
   { title: 'GDG on Campus GCET', role: 'App Development Lead', period: 'Sep 2024 – Jul 2025' },
   { title: 'Galgotias College', role: 'B.Tech, AI & Machine Learning', period: '2022 – 2026' },
 ];
@@ -52,11 +64,12 @@ export const EXPERIENCE: { role: string; org: string; period: string; points?: s
     org: 'AppStorys (AppVersal Pvt. Ltd.)',
     period: 'Dec 2025 to present',
     points: [
-      'Ship features across ~15 campaign formats in an in-app engagement SDK that runs inside other companies\' apps. I built the scratch-card and spin-the-wheel formats.',
-      'Moved the logic of three separate SDKs into one Kotlin Multiplatform core, with Flutter and React Native bridges, published as ~30 alpha releases.',
-      'Built a campaign QA tool in Node.js that checks each campaign from the dashboard to the rendered screen on all three SDKs. It caught two host-crashing bugs before release.',
+      'Android SDK: ship features across ~15 campaign formats in an in-app engagement SDK that runs inside other companies\' apps. I built spin-the-wheel, scratch card, the picture-in-picture video player and multi-slide surveys.',
+      'Flutter SDK: port my Kotlin changes across so both SDKs behave the same, and added crash reporting, error handling and golden tests.',
+      'Shared Kotlin core: designed and built a Kotlin Multiplatform core with Flutter and React Native bridges, published as ~30 alpha releases. Client apps still run the separate SDKs.',
+      'Campaign QA tool: built a Node.js tool that checks each campaign from the dashboard to the rendered screen on all three SDKs. It caught two host-crashing bugs.',
     ],
-    slug: 'kmp-sdk',
+    slug: 'appstorys-sdk',
   },
   { role: 'App Development Lead', org: 'GDG on Campus GCET', period: 'Sep 2024 to Jul 2025' },
 ];
@@ -76,6 +89,8 @@ export type CaseStudy = {
   stack: string[];
   live?: string;
   github?: string;
+  link?: { href: string; label: string };
+  published?: string;
   summary: string;
   shots: Shot[];
   facts: { label: string; value: string }[];
@@ -171,20 +186,81 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    slug: 'kmp-sdk',
-    name: 'One Kotlin core, three SDKs',
-    title: 'One Kotlin core behind three SDKs',
-    seoTitle: 'Kotlin Multiplatform SDK case study: one shared core for Android, Flutter and React Native',
+    slug: 'appstorys-sdk',
+    name: 'Android and Flutter SDKs',
+    title: "Android and Flutter SDKs that draw inside other people's apps",
+    seoTitle: 'Android and Flutter SDK case study: in-app campaigns in Kotlin, Compose and Dart',
     description:
-      'How Yash Sharma re-architected a production in-app engagement SDK around a Kotlin Multiplatform shared core used by the Android, Flutter and React Native SDKs, at AppStorys.',
+      'What Yash Sharma builds in the AppStorys Android and Flutter SDKs: spin-the-wheel, scratch card, picture-in-picture video and surveys in Jetpack Compose, Kotlin changes ported to Flutter, and cross-SDK testing.',
     kind: 'Day job · AppStorys (AppVersal Pvt. Ltd.)',
     period: 'Dec 2025 – now',
-    stack: ['Kotlin Multiplatform', 'Ktor', 'kotlinx.serialization', 'Coroutines & StateFlow', 'expect/actual', 'Jetpack Compose', 'Flutter MethodChannel', 'React Native', 'JitPack'],
+    published: '2026-12-29',
+    stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Coroutines & Flow', 'kotlinx.serialization', 'Flutter / Dart', 'Paparazzi', 'Maestro', 'Node.js'],
     summary:
-      'AppStorys sells an in-app engagement SDK: a marketer designs a story, survey or scratch card on a dashboard, and the SDK renders it natively inside the client\'s app with no app release. I work on the Android SDK and led its move to a shared Kotlin core.',
+      'AppStorys sells an in-app engagement SDK: a marketer designs a story, survey or scratch card on a dashboard, and the SDK renders it natively inside the client\'s app with no app release. I build campaign formats in the Kotlin SDK and bring the changes across to the Flutter SDK. These are the SDKs client apps run.',
     shots: [],
     facts: [
-      { label: 'Platforms', value: 'Android, Flutter and React Native on one core' },
+      { label: 'My role', value: 'Largest single contributor to the Android SDK' },
+      { label: 'Android', value: 'Kotlin and Jetpack Compose, ~15 campaign formats' },
+      { label: 'Flutter', value: 'Kotlin changes ported to Dart since September 2026' },
+      { label: 'Testing', value: 'Screenshot tests, Flutter golden tests and flows on a real phone' },
+    ],
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          "Every campaign renders inside an app I don't control: its theme, its navigation, its lifecycle, its build rules. The SDK has to draw on top of all that, look the way the marketer designed it, and never take the host app down with it.",
+        ],
+      },
+      {
+        heading: 'What I built in Kotlin',
+        points: [
+          'Spin-the-wheel and scratch card, two new campaign formats, from the data model to the reward screen. Spin counts survive an app restart.',
+          'The picture-in-picture video player, and a button system that modals and pinned banners reuse.',
+          'Multi-slide surveys, and one shared text component so every format styles its text the same way.',
+          "Compose UI that draws over any host screen without owning its navigation: unidirectional state, lifecycle-safe side effects, recomposition-aware rendering.",
+          'Fixes across stories, modals, CSAT dialogs and tooltips.',
+        ],
+      },
+      {
+        heading: 'What I do in Flutter',
+        points: [
+          'Port the changes I make in the Kotlin SDK to Dart, so a campaign behaves the same on both.',
+          'Added crash reporting, and ported the error handling from Kotlin.',
+          'Made campaigns re-check on every screen change, to match the Kotlin SDK.',
+          'Added golden tests and accessibility labels.',
+        ],
+      },
+      {
+        heading: 'Testing all of them',
+        body: [
+          'I built a Node.js QA tool that checks each campaign from the dashboard to the rendered screen on the Kotlin, Flutter and React Native SDKs: what was published, what the SDK parsed, what it drew, and whether the taps were tracked. It caught two host-crashing bugs.',
+        ],
+      },
+    ],
+    decisions: [
+      { title: 'The dashboard drives the look', body: 'Sizes, colours and padding come from the campaign data, so a marketer can restyle a campaign without waiting for an app release.' },
+      { title: 'State belongs to one campaign', body: "Spin counts persist across sessions, but a new campaign never inherits the old one's." },
+      { title: 'A skipped check is not a pass', body: "If the QA tool couldn't look at something, it reports a skip. Green only means it compared and it matched." },
+    ],
+    next: ['This is company work, so this page stays at architecture level: no code, client names or internal metrics.'],
+  },
+  {
+    slug: 'kmp-sdk',
+    name: 'Shared Kotlin core',
+    title: 'One Kotlin core for three SDKs',
+    seoTitle: 'Kotlin Multiplatform case study: one shared core for Android, Flutter and React Native SDKs',
+    description:
+      'How Yash Sharma designed and built a Kotlin Multiplatform shared core for the Android, Flutter and React Native SDKs at AppStorys, published as ~30 alpha releases.',
+    kind: 'Day job · AppStorys (AppVersal Pvt. Ltd.)',
+    period: 'Mar – May 2026',
+    stack: ['Kotlin Multiplatform', 'Ktor', 'kotlinx.serialization', 'Coroutines & StateFlow', 'expect/actual', 'Jetpack Compose', 'Flutter MethodChannel', 'React Native', 'JitPack'],
+    link: { href: 'https://pub.dev/packages/appstorys_flutter', label: 'Flutter alpha on pub.dev' },
+    summary:
+      'The AppStorys Android, Flutter and React Native SDKs each carry their own copy of the same logic. I designed and built one Kotlin core they could share, and published it as ~30 alpha releases. It is not in client apps yet: they still run the separate SDKs, which I keep working on.',
+    shots: [],
+    facts: [
+      { label: 'Status', value: 'Alpha. Client apps run the separate SDKs today' },
       { label: 'Releases', value: '~30 alpha releases of the shared core via JitPack' },
       { label: 'Formats', value: '~15 campaign types modelled in the core' },
       { label: 'My role', value: 'Largest single contributor to the cross-platform repo' },
@@ -213,13 +289,6 @@ export const CASE_STUDIES: CaseStudy[] = [
           'All UI (Compose, Dart widgets, React Native components), lifecycle handling, platform storage and device info. Logic is shared, pixels are not: each platform still renders campaigns the way its developers expect.',
         ],
       },
-      {
-        heading: 'The Compose side',
-        points: [
-          'Campaign UI that draws over any host app\'s screens without owning their navigation: unidirectional state, lifecycle-safe side effects, recomposition-aware rendering.',
-          'Shipped across ~15 campaign formats, including stories, surveys, CSAT, modals and picture-in-picture video. I built the scratch-card and spin-the-wheel formats.',
-        ],
-      },
     ],
     decisions: [
       { title: 'Split before porting', body: 'Moving a 2,600-line class that draws UI into common code is impossible. Separating controller from UI was the real first step.' },
@@ -227,6 +296,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { title: 'One facade', body: 'Bridges talk to one door into the core, so the Flutter and React Native layers stay small and look alike.' },
     ],
     next: [
+      'The core is built and published, but the separate SDKs are what client apps use, so that is where my day-to-day work goes.',
       'This is company work, so this page stays at architecture level: no code, client names or internal metrics.',
     ],
   },
