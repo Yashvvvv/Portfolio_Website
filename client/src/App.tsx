@@ -4,6 +4,7 @@ import Home from '@/pages/home';
 import CaseStudyPage from '@/pages/case-study';
 import Projects from '@/pages/projects';
 import About from '@/pages/about';
+import Resume from '@/pages/resume';
 import NotFound from '@/pages/not-found';
 
 // Every route is prerendered to static HTML at build time (scripts/prerender.mjs),
@@ -16,6 +17,7 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
           <Route path="/" component={Home} />
           <Route path="/projects" component={Projects} />
           <Route path="/about" component={About} />
+          <Route path="/resume" component={Resume} />
           <Route path="/work/:slug">{(params) => <CaseStudyPage slug={params.slug} />}</Route>
           <Route component={NotFound} />
         </Switch>

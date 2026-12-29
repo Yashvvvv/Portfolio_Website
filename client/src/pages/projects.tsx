@@ -13,7 +13,7 @@ export default function Projects() {
       <section className="page-head f-id">
         <div className="wrap">
           <h1>Projects</h1>
-          <p>A collection of SDKs I develop at AppStorys, products I've built independently, and applications and backend systems from my earlier work.</p>
+          <p>The SDKs I work on at AppStorys, two products I built myself, and the apps and backends that came before them.</p>
         </div>
       </section>
 

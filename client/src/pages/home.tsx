@@ -1,4 +1,4 @@
-import { SiteShell } from '@/components/site-shell';
+import { SiteShell, Resumes } from '@/components/site-shell';
 import { SdkMap } from '@/components/sdk-map';
 import { RaceDemo } from '@/components/race-demo';
 import { ContactForm } from '@/components/contact-form';
@@ -12,18 +12,17 @@ function Intro() {
   return (
     <section id="intro" className="hero f-id">
       <div className="wrap">
+        <h1>I build Android apps and the backends behind them.</h1>
         <div className="hero-row">
-          <h1>I build products. <span>From interface to infrastructure.</span></h1>
-          <div className="hero-text">
+          <div>
             <p>
-              I'm Yash Sharma, an Android and full-stack engineer specializing in mobile applications, SDK development, and
-              backend systems.
+              I'm Yash Sharma. At AppStorys I work on Kotlin and Flutter SDKs that run inside other companies' apps. On my own
+              time I build whole products with Jetpack Compose, Spring Boot and React.
             </p>
-            <p>
-              At AppStorys, I develop Kotlin and Flutter SDKs that power in-app experiences. Beyond my professional work, I
-              independently design and build end-to-end products using Jetpack Compose, Spring Boot, and React.
-            </p>
-            <p><b>Available for full-time opportunities and freelance collaborations · Remote / Delhi NCR</b></p>
+            <p>Open to full-time roles and freelance projects. Remote or Delhi NCR.</p>
+          </div>
+          <div className="hero-act">
+            <Resumes />
           </div>
         </div>
         <div className="shelf">

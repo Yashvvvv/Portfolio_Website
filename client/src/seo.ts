@@ -94,6 +94,8 @@ export const PAGES: PageMeta[] = [
     'Android and Flutter SDK work at AppStorys, VenueSync, PharmaLens / MedAssist, a Kotlin Multiplatform core, and more Android and Spring Boot projects by Yash Sharma.', 'CollectionPage'),
   subPage('/about', 'About', 'About Yash Sharma | Android developer, Kotlin and Spring Boot',
     'Yash Sharma is an Android developer at AppStorys working on Kotlin and Flutter SDKs. Experience, skills, education and resumes.', 'AboutPage'),
+  subPage('/resume', 'Resume', 'Resume: Android and full-stack developer | Yash Sharma',
+    'One-page PDF resumes of Yash Sharma: one for Android roles (Kotlin, Jetpack Compose, SDKs) and one for full-stack roles (Spring Boot, PostgreSQL, React).', 'WebPage'),
   ...CASE_STUDIES.map<PageMeta>((cs) => ({
     path: `/work/${cs.slug}`,
     title: `${cs.seoTitle} | Yash Sharma`,

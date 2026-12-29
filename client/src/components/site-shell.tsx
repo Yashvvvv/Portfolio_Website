@@ -2,14 +2,26 @@ import { useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { SITE } from '@/content';
 
+export function Resumes() {
+  return (
+    <>
+      <a href={SITE.resumeAndroid} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+        <FileText size={16} aria-hidden /> Android resume
+      </a>
+      <a href={SITE.resumeFullstack} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+        <FileText size={16} aria-hidden /> Full-stack resume
+      </a>
+    </>
+  );
+}
+
 function NavLinks({ current }: { current?: string }) {
   const page = (href: string) => (current === href ? 'page' : undefined);
   return (
     <>
       <a href="/projects" aria-current={page('/projects')}>Projects</a>
       <a href="/about" aria-current={page('/about')}>About</a>
-      <a href={SITE.resumeAndroid} target="_blank" rel="noopener noreferrer"><FileText size={16} aria-hidden /> Android resume</a>
-      <a href={SITE.resumeFullstack} target="_blank" rel="noopener noreferrer"><FileText size={16} aria-hidden /> Full-stack resume</a>
+      <a href="/resume" aria-current={page('/resume')}>Resume</a>
     </>
   );
 }
