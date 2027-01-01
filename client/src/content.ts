@@ -115,7 +115,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       'Organizers publish events, attendees buy tickets, and door staff scan QR codes at the entrance. One Spring Boot API serves a React web app and a native Android app.',
     shots: [
-      { src: '/work/venuesync-classic.webp', alt: 'VenueSync web app, Classic look: event discovery with Indian demo events', w: 1440, h: 900 },
+      { src: '/work/venuesync-classic.webp', alt: 'VenueSync web app, Classic look: event discovery with Indian demo events', w: 1424, h: 890 },
       { src: '/work/venuesync-mobile.webp', alt: 'VenueSync website on a phone', w: 824, h: 1830, mobile: true },
       { src: '/work/venuesync-chooser.webp', alt: 'VenueSync first screen: pick the Hype or the Classic experience', w: 1440, h: 900 },
     ],

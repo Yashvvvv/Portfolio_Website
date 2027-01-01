@@ -39,7 +39,7 @@ export default function Projects() {
               </div>
             </div>
             <a className="shot" href="/work/venuesync" aria-label="VenueSync case study">
-              <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1440} height={900} />
+              <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1424} height={890} />
             </a>
           </article>
 

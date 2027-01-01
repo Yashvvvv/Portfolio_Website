@@ -27,7 +27,7 @@ function Intro() {
         </div>
         <div className="shelf">
           <figure className="shot">
-            <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1440} height={900} />
+            <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1424} height={890} />
           </figure>
           <Phone src="/work/medassist-dashboard.webp" alt="MedAssist staff app: pharmacy dashboard" eager />
           <Phone src="/work/venuesync-mobile.webp" alt="VenueSync website on a phone" w={824} h={1830} eager />
@@ -78,7 +78,7 @@ function VenueSync() {
             </div>
           </div>
           <a className="shot" href="/work/venuesync" aria-label="VenueSync case study">
-            <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1440} height={900} loading="lazy" />
+            <img src="/work/venuesync-event.webp" alt="VenueSync web app: an event page with ticket choice" width={1424} height={890} loading="lazy" />
           </a>
         </div>
         <RaceDemo className="race-below" />
