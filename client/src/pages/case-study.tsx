@@ -24,8 +24,14 @@ function Shots({ cs }: { cs: CaseStudy }) {
     <>
       <div className="cs-shots">
         <figure className="shot"><img src={lead.src} alt={lead.alt} width={lead.w} height={lead.h} /></figure>
-        {phones}
+        {phones[0]}
       </div>
+      {phones.length > 1 && (
+        <figure>
+          <div className="cs-phones">{phones.slice(1)}</div>
+          <figcaption>The Android app, running on an emulator with demo data.</figcaption>
+        </figure>
+      )}
       <div className="cs-more">
         {rest.map((s) => (
           <figure key={s.src} className="shot"><img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" /></figure>

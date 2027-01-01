@@ -116,7 +116,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Organizers publish events, attendees buy tickets, and door staff scan QR codes at the entrance. One Spring Boot API serves a React web app and a native Android app.',
     shots: [
       { src: '/work/venuesync-classic.webp', alt: 'VenueSync web app, Classic look: event discovery with Indian demo events', w: 1424, h: 890 },
-      { src: '/work/venuesync-mobile.webp', alt: 'VenueSync website on a phone', w: 824, h: 1830, mobile: true },
+      { src: '/work/venuesync-app-list.webp', alt: 'VenueSync Android app: events on sale', w: 810, h: 1800, mobile: true },
+      { src: '/work/venuesync-app-event.webp', alt: 'VenueSync Android app: an event with its date, venue and tickets', w: 810, h: 1800, mobile: true },
+      { src: '/work/venuesync-app-confirm.webp', alt: 'VenueSync Android app: confirming a ticket, with the total', w: 810, h: 1800, mobile: true },
+      { src: '/work/venuesync-app-qr.webp', alt: 'VenueSync Android app: a bought ticket with its QR code', w: 810, h: 1800, mobile: true },
+      { src: '/work/venuesync-app-hype.webp', alt: 'VenueSync Android app in the Hype look: one event per screen', w: 810, h: 1800, mobile: true },
       { src: '/work/venuesync-chooser.webp', alt: 'VenueSync first screen: pick the Hype or the Classic experience', w: 1440, h: 900 },
     ],
     facts: [

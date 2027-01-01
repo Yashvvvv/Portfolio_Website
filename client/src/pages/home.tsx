@@ -30,7 +30,7 @@ function Intro() {
             <img src="/work/venuesync-classic.webp" alt="VenueSync web app: event discovery" width={1424} height={890} />
           </figure>
           <Phone src="/work/medassist-dashboard.webp" alt="MedAssist staff app: pharmacy dashboard" eager />
-          <Phone src="/work/venuesync-mobile.webp" alt="VenueSync website on a phone" w={824} h={1830} eager />
+          <Phone src="/work/venuesync-app-event.webp" alt="VenueSync Android app: an event page" w={810} h={1800} eager />
           <Phone src="/work/medassist-explore.webp" alt="MedAssist customer app: explore" eager />
         </div>
       </div>
